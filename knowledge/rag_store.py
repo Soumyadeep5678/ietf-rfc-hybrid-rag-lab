@@ -5,11 +5,19 @@ from __future__ import annotations
 import json
 import math
 import re
-import sqlite3
 import time
 from collections import Counter
 from pathlib import Path
 from typing import Any
+
+try:
+    import sqlite3
+except ImportError:  # pragma: no cover - Cloud Run minimal python313 base image
+    import sys
+
+    import pysqlite3 as sqlite3  # type: ignore[no-redef]
+
+    sys.modules["sqlite3"] = sqlite3
 
 import numpy as np
 from pydantic import BaseModel, ConfigDict

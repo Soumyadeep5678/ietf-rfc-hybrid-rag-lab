@@ -19,6 +19,7 @@ dependencies = [
     "structlog>=24.4.0",
     "opentelemetry-instrumentation-fastapi>=0.50b0",
     "opentelemetry-instrumentation-httpx>=0.50b0",
+    "pysqlite3-binary>=0.5.4; sys_platform == 'linux'",
 ]
 
 [dependency-groups]

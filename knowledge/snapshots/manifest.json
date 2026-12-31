@@ -1,0 +1,194 @@
+{
+  "corpus": "ietf-oauth2-security-bcp",
+  "rfc_count": 12,
+  "rfcs": [
+    {
+      "rfc_number": 6749,
+      "title": "The OAuth 2.0 Authorization Framework",
+      "status": "PROPOSED STANDARD",
+      "pub_date": "October 2012",
+      "pub_year": 2012,
+      "group": "oauth",
+      "updates": [],
+      "updated_by": [
+        8252,
+        8996,
+        9700
+      ],
+      "obsoletes": [
+        5849
+      ],
+      "obsoleted_by": [],
+      "section_count": 95,
+      "snapshot_file": "knowledge/snapshots/rfc_6749.json"
+    },
+    {
+      "rfc_number": 6750,
+      "title": "The OAuth 2.0 Authorization Framework: Bearer Token Usage",
+      "status": "PROPOSED STANDARD",
+      "pub_date": "October 2012",
+      "pub_year": 2012,
+      "group": "oauth",
+      "updates": [],
+      "updated_by": [
+        8996,
+        9700
+      ],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "section_count": 23,
+      "snapshot_file": "knowledge/snapshots/rfc_6750.json"
+    },
+    {
+      "rfc_number": 6819,
+      "title": "OAuth 2.0 Threat Model and Security Considerations",
+      "status": "INFORMATIONAL",
+      "pub_date": "January 2013",
+      "pub_year": 2013,
+      "group": "oauth",
+      "updates": [],
+      "updated_by": [
+        9700
+      ],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "section_count": 138,
+      "snapshot_file": "knowledge/snapshots/rfc_6819.json"
+    },
+    {
+      "rfc_number": 7009,
+      "title": "OAuth 2.0 Token Revocation",
+      "status": "PROPOSED STANDARD",
+      "pub_date": "August 2013",
+      "pub_year": 2013,
+      "group": "oauth",
+      "updates": [],
+      "updated_by": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "section_count": 18,
+      "snapshot_file": "knowledge/snapshots/rfc_7009.json"
+    },
+    {
+      "rfc_number": 7519,
+      "title": "JSON Web Token (JWT)",
+      "status": "PROPOSED STANDARD",
+      "pub_date": "May 2015",
+      "pub_year": 2015,
+      "group": "oauth",
+      "updates": [],
+      "updated_by": [
+        7797,
+        8725
+      ],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "section_count": 40,
+      "snapshot_file": "knowledge/snapshots/rfc_7519.json"
+    },
+    {
+      "rfc_number": 7636,
+      "title": "Proof Key for Code Exchange by OAuth Public Clients",
+      "status": "PROPOSED STANDARD",
+      "pub_date": "September 2015",
+      "pub_year": 2015,
+      "group": "oauth",
+      "updates": [],
+      "updated_by": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "section_count": 25,
+      "snapshot_file": "knowledge/snapshots/rfc_7636.json"
+    },
+    {
+      "rfc_number": 8252,
+      "title": "OAuth 2.0 for Native Apps",
+      "status": "BEST CURRENT PRACTICE",
+      "pub_date": "October 2017",
+      "pub_year": 2017,
+      "group": "oauth",
+      "updates": [
+        6749
+      ],
+      "updated_by": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "section_count": 26,
+      "snapshot_file": "knowledge/snapshots/rfc_8252.json"
+    },
+    {
+      "rfc_number": 8414,
+      "title": "OAuth 2.0 Authorization Server Metadata",
+      "status": "PROPOSED STANDARD",
+      "pub_date": "June 2018",
+      "pub_year": 2018,
+      "group": "oauth",
+      "updates": [],
+      "updated_by": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "section_count": 24,
+      "snapshot_file": "knowledge/snapshots/rfc_8414.json"
+    },
+    {
+      "rfc_number": 8628,
+      "title": "OAuth 2.0 Device Authorization Grant",
+      "status": "PROPOSED STANDARD",
+      "pub_date": "August 2019",
+      "pub_year": 2019,
+      "group": "oauth",
+      "updates": [],
+      "updated_by": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "section_count": 24,
+      "snapshot_file": "knowledge/snapshots/rfc_8628.json"
+    },
+    {
+      "rfc_number": 8707,
+      "title": "Resource Indicators for OAuth 2.0",
+      "status": "PROPOSED STANDARD",
+      "pub_date": "February 2020",
+      "pub_year": 2020,
+      "group": "oauth",
+      "updates": [],
+      "updated_by": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "section_count": 12,
+      "snapshot_file": "knowledge/snapshots/rfc_8707.json"
+    },
+    {
+      "rfc_number": 9101,
+      "title": "The OAuth 2.0 Authorization Framework: JWT-Secured Authorization Request (JAR)",
+      "status": "PROPOSED STANDARD",
+      "pub_date": "August 2021",
+      "pub_year": 2021,
+      "group": "oauth",
+      "updates": [],
+      "updated_by": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "section_count": 39,
+      "snapshot_file": "knowledge/snapshots/rfc_9101.json"
+    },
+    {
+      "rfc_number": 9700,
+      "title": "Best Current Practice for OAuth 2.0 Security",
+      "status": "BEST CURRENT PRACTICE",
+      "pub_date": "January 2025",
+      "pub_year": 2025,
+      "group": "oauth",
+      "updates": [
+        6749,
+        6750,
+        6819
+      ],
+      "updated_by": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "section_count": 76,
+      "snapshot_file": "knowledge/snapshots/rfc_9700.json"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+@prefix ietf: <https://ietf-lab.example.org/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ietf:RFCShape a sh:NodeShape ;
+    sh:targetClass ietf:RFC ;
+    sh:property [
+        sh:path ietf:rfcNumber ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1 ;
+        sh:message "Every ietf:RFC must have exactly one positive integer ietf:rfcNumber." ;
+    ] ;
+    sh:property [
+        sh:path ietf:pubYear ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1969 ;
+        sh:message "Every ietf:RFC must have exactly one integer ietf:pubYear >= 1969." ;
+    ] ;
+    sh:property [
+        sh:path ietf:hasStatus ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:in (
+            "PROPOSED STANDARD"
+            "INTERNET STANDARD"
+            "BEST CURRENT PRACTICE"
+            "INFORMATIONAL"
+            "EXPERIMENTAL"
+            "HISTORIC"
+            "OBSOLETE"
+        ) ;
+        sh:message "ietf:hasStatus must be a canonical IETF standards track/category status string." ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Transitive obsolescence cycle detected: an RFC cannot obsoletes+ itself." ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "ietf" ;
+                sh:namespace "https://ietf-lab.example.org/ontology#"^^xsd:anyURI ;
+            ]
+        ] ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this ietf:obsoletes+ $this .
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Chronology violation: an older RFC cannot obsolete a newer RFC." ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "ietf" ;
+                sh:namespace "https://ietf-lab.example.org/ontology#"^^xsd:anyURI ;
+            ]
+        ] ;
+        sh:select """
+            SELECT $this (?new AS ?value)
+            WHERE {
+                $this ietf:obsoletes ?new .
+                $this ietf:pubYear ?y1 .
+                ?new ietf:pubYear ?y2 .
+                FILTER(?y1 < ?y2)
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Chronology violation: an older RFC cannot update a newer RFC." ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "ietf" ;
+                sh:namespace "https://ietf-lab.example.org/ontology#"^^xsd:anyURI ;
+            ]
+        ] ;
+        sh:select """
+            SELECT $this (?new AS ?value)
+            WHERE {
+                $this ietf:updates ?new .
+                $this ietf:pubYear ?y1 .
+                ?new ietf:pubYear ?y2 .
+                FILTER(?y1 < ?y2)
+            }
+        """ ;
+    ] .
+
+ietf:SectionShape a sh:NodeShape ;
+    sh:targetClass ietf:Section ;
+    sh:property [
+        sh:path ietf:sectionNumber ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^[0-9]+(\\.[0-9]+)*$" ;
+        sh:message "Every ietf:Section must carry a valid dotted numeric sectionNumber." ;
+    ] .
+
+ietf:NormativeClauseShape a sh:NodeShape ;
+    sh:targetClass ietf:NormativeClause ;
+    sh:property [
+        sh:path ietf:hasLevel ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            ietf:MUST
+            ietf:MUST_NOT
+            ietf:REQUIRED
+            ietf:SHALL
+            ietf:SHALL_NOT
+            ietf:SHOULD
+            ietf:SHOULD_NOT
+            ietf:RECOMMENDED
+            ietf:NOT_RECOMMENDED
+            ietf:MAY
+            ietf:OPTIONAL
+        ) ;
+        sh:message "Every ietf:NormativeClause must reference exactly one canonical BCP-14 RequirementLevel IRI." ;
+    ] ;
+    sh:property [
+        sh:path ietf:clauseText ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:minLength 10 ;
+        sh:message "Every ietf:NormativeClause must contain non-empty clauseText (>= 10 chars)." ;
+    ] .

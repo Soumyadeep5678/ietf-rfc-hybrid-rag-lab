@@ -1,0 +1,38 @@
+[
+  {
+    "ticket_id": "exp-9700-implicit-01",
+    "rfc_number": 9700,
+    "section_num": "2.1.2",
+    "failed_gate": "shacl_shape",
+    "diagnostics": [
+      "Ambiguous conditional BCP-14 strength: RFC 9700 \u00a72.1.2 states SHOULD NOT with an 'unless' mitigation clause, whereas community summaries frequently report MUST NOT."
+    ],
+    "candidate_turtle": "ietf:clause_9700_2_1_2_implicit ietf:hasLevel ietf:SHOULD_NOT .",
+    "question_for_expert": "Confirm whether enterprise compliance profiles should model RFC 9700 \u00a72.1.2 Implicit Grant as strict SHOULD NOT (verbatim BCP-14) or elevate to an org-policy MUST NOT overlay.",
+    "created_at": "2026-12-31T00:00:00Z"
+  },
+  {
+    "ticket_id": "exp-6819-refresh-02",
+    "rfc_number": 6819,
+    "section_num": "5.2.2.3",
+    "failed_gate": "owl_consistency",
+    "diagnostics": [
+      "RFC 6819 is INFORMATIONAL (lowercase 'may') updated by RFC 9700 \u00a74.14.2 (uppercase 'MUST determine based on risk assessment'). Partial clause supersession requires human review."
+    ],
+    "candidate_turtle": "ietf:clause_9700_4_14_2_refresh ietf:supersedesClause ietf:clause_6819_5_2_2_3_refresh .",
+    "question_for_expert": "Does RFC 9700 \u00a74.14.2 fully supersede RFC 6819 \u00a75.2.2.3 refresh token rotation guidance, or remain additive alongside sender-constrained tokens?",
+    "created_at": "2026-12-31T00:00:00Z"
+  },
+  {
+    "ticket_id": "exp-9700-pkce-conf-03",
+    "rfc_number": 9700,
+    "section_num": "2.1.1",
+    "failed_gate": "owl_consistency",
+    "diagnostics": [
+      "RFC 9700 \u00a72.1.1 allows confidential OIDC clients to use nonce instead of PKCE (MAY), creating a role-scoped alternative requirement."
+    ],
+    "candidate_turtle": "ietf:clause_9700_2_1_1_pkce_conf ietf:hasLevel ietf:RECOMMENDED .",
+    "question_for_expert": "Should confidential non-OIDC clients be tagged with RECOMMENDED (verbatim) while OIDC confidential clients get an explicit nonce equivalence edge?",
+    "created_at": "2026-12-31T00:00:00Z"
+  }
+]

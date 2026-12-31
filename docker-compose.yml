@@ -1,0 +1,25 @@
+services:
+  ietf-rfc-lab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ietf-rfc-lab:latest
+    ports:
+      - "8080:8080"
+    environment:
+      APP_ENV: dev
+      LLM_MODE: mock
+      RATE_LIMIT_RPM: "60"
+      LANGGRAPH_RECURSION_LIMIT: "12"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/readyz').read()"]
+      interval: 15s
+      timeout: 5s
+      retries: 3

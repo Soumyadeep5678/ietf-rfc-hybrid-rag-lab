@@ -1,0 +1,117 @@
+@prefix ietf: <https://ietf-lab.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://ietf-lab.example.org/ontology> a owl:Ontology ;
+    rdfs:label "IETF OAuth 2.0 Lifecycle & BCP-14 Compliance Ontology" ;
+    rdfs:comment "Formal OWL/RDFS schema capturing RFC lifecycle drift (updates/obsoletes), normative clauses, BCP-14 requirement levels, and OAuth protocol roles." .
+
+# --- Core Classes ---
+
+ietf:RFC a owl:Class ;
+    rdfs:label "IETF Request for Comments" .
+
+ietf:Section a owl:Class ;
+    rdfs:label "RFC Numbered Section" .
+
+ietf:NormativeClause a owl:Class ;
+    rdfs:label "Normative BCP-14 Clause" .
+
+ietf:RequirementLevel a owl:Class ;
+    rdfs:label "RFC 2119 / RFC 8174 Requirement Level" .
+
+ietf:ProtocolRole a owl:Class ;
+    rdfs:label "OAuth 2.0 Protocol Role" .
+
+# --- Datatype Properties ---
+
+ietf:rfcNumber a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ietf:RFC ;
+    rdfs:range xsd:integer .
+
+ietf:pubYear a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ietf:RFC ;
+    rdfs:range xsd:integer .
+
+ietf:hasStatus a owl:DatatypeProperty ;
+    rdfs:domain ietf:RFC ;
+    rdfs:range xsd:string .
+
+ietf:title a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+ietf:sectionNumber a owl:DatatypeProperty ;
+    rdfs:domain ietf:Section ;
+    rdfs:range xsd:string .
+
+ietf:clauseText a owl:DatatypeProperty ;
+    rdfs:domain ietf:NormativeClause ;
+    rdfs:range xsd:string .
+
+ietf:topic a owl:DatatypeProperty ;
+    rdfs:domain ietf:NormativeClause ;
+    rdfs:range xsd:string .
+
+# --- Object Properties ---
+
+ietf:obsoletes a owl:ObjectProperty ;
+    rdfs:domain ietf:RFC ;
+    rdfs:range ietf:RFC ;
+    rdfs:label "obsoletes" .
+
+ietf:updates a owl:ObjectProperty ;
+    rdfs:domain ietf:RFC ;
+    rdfs:range ietf:RFC ;
+    rdfs:label "updates" .
+
+ietf:normativelyReferences a owl:ObjectProperty ;
+    rdfs:domain ietf:RFC ;
+    rdfs:range ietf:RFC ;
+    rdfs:label "normatively references" .
+
+ietf:hasSection a owl:ObjectProperty ;
+    rdfs:domain ietf:RFC ;
+    rdfs:range ietf:Section .
+
+ietf:definesClause a owl:ObjectProperty ;
+    rdfs:domain ietf:Section ;
+    rdfs:range ietf:NormativeClause .
+
+ietf:hasLevel a owl:ObjectProperty ;
+    rdfs:domain ietf:NormativeClause ;
+    rdfs:range ietf:RequirementLevel .
+
+ietf:appliesToRole a owl:ObjectProperty ;
+    rdfs:domain ietf:NormativeClause ;
+    rdfs:range ietf:ProtocolRole .
+
+ietf:supersedesClause a owl:ObjectProperty ;
+    rdfs:domain ietf:NormativeClause ;
+    rdfs:range ietf:NormativeClause .
+
+# --- Canonical BCP-14 RequirementLevel Individuals ---
+
+ietf:MUST a ietf:RequirementLevel ; rdfs:label "MUST" .
+ietf:MUST_NOT a ietf:RequirementLevel ; rdfs:label "MUST NOT" .
+ietf:REQUIRED a ietf:RequirementLevel ; rdfs:label "REQUIRED" .
+ietf:SHALL a ietf:RequirementLevel ; rdfs:label "SHALL" .
+ietf:SHALL_NOT a ietf:RequirementLevel ; rdfs:label "SHALL NOT" .
+ietf:SHOULD a ietf:RequirementLevel ; rdfs:label "SHOULD" .
+ietf:SHOULD_NOT a ietf:RequirementLevel ; rdfs:label "SHOULD NOT" .
+ietf:RECOMMENDED a ietf:RequirementLevel ; rdfs:label "RECOMMENDED" .
+ietf:NOT_RECOMMENDED a ietf:RequirementLevel ; rdfs:label "NOT RECOMMENDED" .
+ietf:MAY a ietf:RequirementLevel ; rdfs:label "MAY" .
+ietf:OPTIONAL a ietf:RequirementLevel ; rdfs:label "OPTIONAL" .
+
+# --- Canonical OAuth 2.0 ProtocolRole Individuals ---
+
+ietf:Client a ietf:ProtocolRole ; rdfs:label "OAuth Client" .
+ietf:PublicClient a ietf:ProtocolRole ; rdfs:subClassOf ietf:Client ; rdfs:label "Public Client" .
+ietf:ConfidentialClient a ietf:ProtocolRole ; rdfs:subClassOf ietf:Client ; rdfs:label "Confidential Client" .
+ietf:AuthorizationServer a ietf:ProtocolRole ; rdfs:label "Authorization Server" .
+ietf:ResourceServer a ietf:ProtocolRole ; rdfs:label "Resource Server" .
+ietf:ResourceOwner a ietf:ProtocolRole ; rdfs:label "Resource Owner" .
+ietf:NativeApp a ietf:ProtocolRole ; rdfs:label "Native Application" .
+ietf:BrowserApp a ietf:ProtocolRole ; rdfs:label "Browser-Based Application (SPA)" .

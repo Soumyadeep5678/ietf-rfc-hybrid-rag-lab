@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IETF Protocol Spec Drift &amp; RFC Compliance Lab</title>
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --panel: #141923;
+      --panel-alt: #1a2130;
+      --border: #263042;
+      --text: #e6ecf5;
+      --muted: #8ea0b8;
+      --accent: #4f9cf9;
+      --accent-soft: rgba(79, 156, 249, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(circle at top right, #142033 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 720px;
+    }
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .stat-pill {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      min-width: 108px;
+    }
+    .stat-pill .label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .stat-pill .val {
+      font-family: var(--mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .query-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+    .query-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    input[type="text"] {
+      flex: 1 1 420px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-family: var(--sans);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+    button.primary {
+      background: var(--accent);
+      color: #08111f;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    button.primary:hover { opacity: 0.9; }
+    button.primary:disabled { opacity: 0.45; cursor: wait; }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .preset-btn {
+      background: var(--panel-alt);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .preset-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 860px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .panel.hybrid {
+      border-color: rgba(52, 211, 153, 0.45);
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.1) inset;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .panel-title {
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .meta-lat {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+    .badge-must-not { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(248,113,113,0.4); }
+    .badge-should-not { background: var(--warn-soft); color: var(--warn); border: 1px solid rgba(251,191,36,0.4); }
+    .badge-must { background: var(--ok-soft); color: var(--ok); border: 1px solid rgba(52,211,153,0.4); }
+    .badge-neutral { background: var(--panel-alt); color: var(--muted); border: 1px solid var(--border); }
+    .badge-drift { background: rgba(251,191,36,0.16); color: #fcd34d; border: 1px solid rgba(251,191,36,0.45); }
+    .verdict {
+      font-size: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px;
+      min-height: 78px;
+    }
+    .section-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .drift-box {
+      background: rgba(251, 191, 36, 0.07);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+    .citation {
+      background: var(--panel-alt);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      margin-bottom: 8px;
+    }
+    .citation .head {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .edges-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .edge-chip {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+    .edge-chip span.rel {
+      color: var(--warn);
+      margin: 0 4px;
+    }
+    .trace-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .trace-step {
+      font-family: var(--mono);
+      font-size: 11px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      color: var(--muted);
+    }
+    .trace-step strong { color: var(--text); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 9px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+    td.num, th.num {
+      text-align: right;
+      font-family: var(--mono);
+    }
+    .muted { color: var(--muted); }
+    .err { color: var(--danger); font-size: 13px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="eyebrow">IETF OAuth 2.0 &amp; Security BCP Lab</div>
+        <h1>Protocol Spec Drift &amp; RFC Compliance Comparator</h1>
+        <p class="subtitle">
+          Compare naive vector-only retrieval against ontology-reconciled hybrid reasoning backed by
+          12 pinned IETF RFC snapshots, SHACL-SPARQL lifecycle rules, and deterministic BCP-14 grounding checks.
+        </p>
+      </div>
+      <div class="stats-strip">
+        <div class="stat-pill"><div class="label">RDF Triples</div><div class="val" id="statTriples">—</div></div>
+        <div class="stat-pill"><div class="label">RFC Nodes</div><div class="val" id="statRfcs">—</div></div>
+        <div class="stat-pill"><div class="label">BCP Clauses</div><div class="val" id="statClauses">—</div></div>
+        <div class="stat-pill"><div class="label">Review Queue</div><div class="val" id="statQueue">—</div></div>
+      </div>
+    </header>
+
+    <section class="query-card">
+      <div class="query-row">
+        <input id="queryInput" type="text" maxlength="2000"
+          value="Can a public SPA use the OAuth 2.0 Implicit Grant per RFC 6749?"
+          aria-label="RFC compliance question" />
+        <button id="runBtn" class="primary">Run Side-by-Side Comparison</button>
+      </div>
+      <div class="presets">
+        <button class="preset-btn" data-q="Can a public SPA use the OAuth 2.0 Implicit Grant per RFC 6749?">Implicit Grant Drift (6749 → 9700)</button>
+        <button class="preset-btn" data-q="Per RFC 6749, can a first-party client use the Resource Owner Password Credentials (ROPC) grant?">ROPC Deprecation (6749 → 9700)</button>
+        <button class="preset-btn" data-q="Can a client pass a Bearer access token in a URL query parameter as described in RFC 6750 Section 2.3?">Bearer Query Param (6750 → 9700)</button>
+        <button class="preset-btn" data-q="Can a native app perform OAuth authorization in an embedded user-agent webview per RFC 6749 Section 9?">Native Embedded WebView (6749 → 8252)</button>
+        <button class="preset-btn" data-q="Per RFC 6749, do public clients using authorization code grant need PKCE?">PKCE Mandate (6749 → 9700)</button>
+        <button class="preset-btn" data-q="What does RFC 99999 require for OAuth token lifetimes?">Fake RFC 99999 (Abstention)</button>
+      </div>
+      <div id="errorBox" class="err" role="alert"></div>
+    </section>
+
+    <section class="grid-2">
+      <article class="panel" id="vectorPanel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Pure Vector RAG <span class="muted">(vector_only)</span></div>
+            <div class="meta-lat" id="vecMeta">Ready</div>
+          </div>
+          <span class="badge badge-neutral" id="vecBadge">—</span>
+        </div>
+        <div>
+          <div class="section-label">Active Requirement Verdict</div>
+          <div class="verdict" id="vecVerdict">Click "Run Side-by-Side Comparison" to evaluate.</div>
+        </div>
+        <div id="vecDriftWrap"></div>
+        <div>
+          <div class="section-label">Grounded Citations</div>
+          <div id="vecCitations" class="muted" style="font-size:13px;">—</div>
+        </div>
+      </article>
+
+      <article class="panel hybrid" id="hybridPanel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Hybrid Ontology-Reconciled <span class="muted">(hybrid)</span></div>
+            <div class="meta-lat" id="hybMeta">Ready</div>
+          </div>
+          <span class="badge badge-neutral" id="hybBadge">—</span>
+        </div>
+        <div>
+          <div class="section-label">Active Requirement Verdict</div>
+          <div class="verdict" id="hybVerdict">Click "Run Side-by-Side Comparison" to evaluate.</div>
+        </div>
+        <div id="hybDriftWrap"></div>
+        <div>
+          <div class="section-label">Grounded Citations</div>
+          <div id="hybCitations" class="muted" style="font-size:13px;">—</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel" style="margin-bottom:22px;">
+      <div class="panel-head">
+        <div class="panel-title">SPARQL Lifecycle Chain &amp; Execution Trace</div>
+        <div class="meta-lat" id="traceReqId">request_id: —</div>
+      </div>
+      <div>
+        <div class="section-label">Resolved RFC Lifecycle Edges</div>
+        <div class="edges-grid" id="edgesContainer"><span class="muted" style="font-size:13px;">No query executed yet.</span></div>
+      </div>
+      <div>
+        <div class="section-label">Hybrid LangGraph Node Trace</div>
+        <div class="trace-list" id="traceContainer"><span class="muted" style="font-size:13px;">No trace yet.</span></div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Chunking &amp; Embedding Benchmark</div>
+          <div class="meta-lat">25 labeled queries</div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Chunker</th><th>Embedder</th><th class="num">R@3</th><th class="num">R@5</th><th class="num">MRR</th><th class="num">p95 ms</th></tr>
+          </thead>
+          <tbody id="chunkBenchBody"><tr><td colspan="6" class="muted">Loading benchmarks…</td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Hybrid vs. Pure RAG Evaluation</div>
+          <div class="meta-lat" id="evalSummaryMeta">44 golden cases</div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Category</th><th class="num">Vector-Only</th><th class="num">Hybrid</th><th class="num">Lift</th></tr>
+          </thead>
+          <tbody id="modeBenchBody"><tr><td colspan="4" class="muted">Loading comparison…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function el(tag, cls, text) {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text !== undefined && text !== null) node.textContent = String(text);
+      return node;
+    }
+
+    function badgeClass(level) {
+      if (level === "MUST NOT" || level === "SHALL NOT") return "badge badge-must-not";
+      if (level === "SHOULD NOT" || level === "NOT RECOMMENDED") return "badge badge-should-not";
+      if (level === "MUST" || level === "REQUIRED" || level === "SHALL") return "badge badge-must";
+      return "badge badge-neutral";
+    }
+
+    function renderSide(prefix, data) {
+      const brief = data.brief;
+      const meta = document.getElementById(prefix + "Meta");
+      const badge = document.getElementById(prefix + "Badge");
+      const verdict = document.getElementById(prefix + "Verdict");
+      const driftWrap = document.getElementById(prefix + "DriftWrap");
+      const citWrap = document.getElementById(prefix + "Citations");
+
+      meta.textContent = `${data.latency_ms.toFixed(1)} ms • conf ${(brief.confidence * 100).toFixed(0)}% • abstained=${brief.abstained}`;
+      badge.className = badgeClass(brief.bcp14_level);
+      badge.textContent = brief.abstained ? "ABSTAINED" : brief.bcp14_level;
+      verdict.textContent = brief.active_requirement;
+
+      driftWrap.replaceChildren();
+      if (brief.superseded_clauses && brief.superseded_clauses.length) {
+        const lbl = el("div", "section-label", "Spec-Drift Reconciliation");
+        driftWrap.appendChild(lbl);
+        brief.superseded_clauses.forEach((s) => {
+          const box = el("div", "drift-box");
+          box.appendChild(el("span", "badge badge-drift", s.status_tag));
+          box.appendChild(el("span", "", `  RFC ${s.old_rfc} §${s.old_section} → RFC ${s.replaced_by_rfc} §${s.replaced_by_section}`));
+          driftWrap.appendChild(box);
+        });
+      }
+
+      citWrap.replaceChildren();
+      if (!brief.citations || !brief.citations.length) {
+        citWrap.appendChild(el("div", "muted", "No citations (abstained or ungrounded)."));
+      } else {
+        brief.citations.forEach((c) => {
+          const box = el("div", "citation");
+          box.appendChild(el("div", "head", `RFC ${c.rfc_number} §${c.section} [${c.bcp14_level}]`));
+          box.appendChild(el("div", "", c.quote));
+          citWrap.appendChild(box);
+        });
+      }
+    }
+
+    async function runComparison() {
+      const q = document.getElementById("queryInput").value.trim();
+      const errBox = document.getElementById("errorBox");
+      const btn = document.getElementById("runBtn");
+      errBox.textContent = "";
+      if (!q) {
+        errBox.textContent = "Please enter a compliance question.";
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = "Evaluating…";
+      try {
+        const [vecResp, hybResp] = await Promise.all([
+          fetch("/api/v1/compliance/check", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ query: q, mode: "vector_only" }),
+          }),
+          fetch("/api/v1/compliance/check", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ query: q, mode: "hybrid" }),
+          }),
+        ]);
+        if (!vecResp.ok || !hybResp.ok) {
+          const bad = !vecResp.ok ? vecResp : hybResp;
+          const body = await bad.json().catch(() => ({}));
+          throw new Error(body.detail || `HTTP ${bad.status}`);
+        }
+        const vecData = await vecResp.json();
+        const hybData = await hybResp.json();
+        renderSide("vec", vecData);
+        renderSide("hyb", hybData);
+
+        document.getElementById("traceReqId").textContent = `request_id: ${hybData.request_id}`;
+        const edgesBox = document.getElementById("edgesContainer");
+        edgesBox.replaceChildren();
+        if (!hybData.lifecycle_edges.length) {
+          edgesBox.appendChild(el("span", "muted", "No lifecycle edges triggered for this query."));
+        } else {
+          hybData.lifecycle_edges.forEach((e) => {
+            const chip = el("div", "edge-chip");
+            chip.appendChild(el("span", "", `RFC ${e.source_rfc}`));
+            chip.appendChild(el("span", "rel", e.relation));
+            chip.appendChild(el("span", "", `RFC ${e.rfc_number} (${e.pub_year})`));
+            edgesBox.appendChild(chip);
+          });
+        }
+
+        const traceBox = document.getElementById("traceContainer");
+        traceBox.replaceChildren();
+        hybData.node_traces.forEach((t) => {
+          const step = el("div", "trace-step");
+          step.appendChild(el("strong", "", t.node));
+          step.appendChild(el("span", "", ` ${t.duration_ms}ms`));
+          traceBox.appendChild(step);
+        });
+      } catch (err) {
+        errBox.textContent = `Error: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Run Side-by-Side Comparison";
+      }
+    }
+
+    async function loadInitialStats() {
+      try {
+        const [statsResp, benchResp] = await Promise.all([
+          fetch("/api/v1/ontology/stats"),
+          fetch("/api/v1/benchmarks"),
+        ]);
+        if (statsResp.ok) {
+          const s = await statsResp.json();
+          document.getElementById("statTriples").textContent = s.triple_count.toLocaleString();
+          document.getElementById("statRfcs").textContent = s.rfc_count;
+          document.getElementById("statClauses").textContent = s.normative_clause_count;
+          document.getElementById("statQueue").textContent = s.review_queue_count;
+        }
+        if (benchResp.ok) {
+          const b = await benchResp.json();
+          const cb = document.getElementById("chunkBenchBody");
+          cb.replaceChildren();
+          (b.results || []).forEach((r) => {
+            const tr = el("tr");
+            tr.appendChild(el("td", "", r.chunker));
+            tr.appendChild(el("td", "muted", r.embedder));
+            tr.appendChild(el("td", "num", r.recall_at_3.toFixed(3)));
+            tr.appendChild(el("td", "num", r.recall_at_5.toFixed(3)));
+            tr.appendChild(el("td", "num", r.mrr.toFixed(3)));
+            tr.appendChild(el("td", "num", r.p95_latency_ms.toFixed(2)));
+            cb.appendChild(tr);
+          });
+
+          const mb = document.getElementById("modeBenchBody");
+          mb.replaceChildren();
+          if (b.mode_comparison) {
+            const mc = b.mode_comparison;
+            document.getElementById("evalSummaryMeta").textContent =
+              `${mc.total_cases} cases • LLM_MODE=${mc.llm_mode}`;
+            ["active_bcp14", "spec_drift", "unanswerable", "adversarial"].forEach((cat) => {
+              const va = (mc.modes.vector_only.category_accuracy[cat] || 0) * 100;
+              const ha = (mc.modes.hybrid.category_accuracy[cat] || 0) * 100;
+              const diff = ha - va;
+              const tr = el("tr");
+              tr.appendChild(el("td", "", cat));
+              tr.appendChild(el("td", "num", va.toFixed(1) + "%"));
+              tr.appendChild(el("td", "num", ha.toFixed(1) + "%"));
+              tr.appendChild(el("td", "num", (diff >= 0 ? "+" : "") + diff.toFixed(1) + "%"));
+              mb.appendChild(tr);
+            });
+            const tr = el("tr");
+            tr.style.fontWeight = "700";
+            const ova = mc.modes.vector_only.overall_accuracy * 100;
+            const oha = mc.modes.hybrid.overall_accuracy * 100;
+            const odiff = oha - ova;
+            tr.appendChild(el("td", "", "Overall"));
+            tr.appendChild(el("td", "num", ova.toFixed(1) + "%"));
+            tr.appendChild(el("td", "num", oha.toFixed(1) + "%"));
+            tr.appendChild(el("td", "num", (odiff >= 0 ? "+" : "") + odiff.toFixed(1) + "%"));
+            mb.appendChild(tr);
+          } else {
+            const tr = el("tr");
+            const td = el("td", "muted", "Run evals/compare_modes.py to populate.");
+            td.colSpan = 4;
+            tr.appendChild(td);
+            mb.appendChild(tr);
+          }
+        }
+      } catch (_e) {
+        // Leave placeholders intact
+      }
+    }
+
+    document.getElementById("runBtn").addEventListener("click", runComparison);
+    document.getElementById("queryInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") runComparison();
+    });
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("queryInput").value = btn.getAttribute("data-q") || "";
+        runComparison();
+      });
+    });
+    loadInitialStats();
+  </script>
+</body>
+</html>

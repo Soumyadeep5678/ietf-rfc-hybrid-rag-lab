@@ -1,0 +1,68 @@
+name: Deploy to Cloud Run (OIDC)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+  REGION: ${{ vars.GCP_REGION || 'us-east1' }}
+  AR_REPO: ${{ vars.GCP_AR_REPO || 'ietf-rfc-lab' }}
+  SERVICE_NAME: ${{ vars.GCP_SERVICE_NAME || 'ietf-rfc-hybrid-rag-lab' }}
+  RUNTIME_SA: ${{ vars.GCP_RUNTIME_SA }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud via OIDC Workload Identity Federation
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOYER_SA }}
+
+      - name: Set up gcloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Configure Docker auth for Artifact Registry
+        run: gcloud auth configure-docker "${REGION}-docker.pkg.dev" --quiet
+
+      - name: Build and push slim container image
+        run: |
+          IMAGE="${REGION}-docker.pkg.dev/${PROJECT_ID}/${AR_REPO}/${SERVICE_NAME}:${GITHUB_SHA}"
+          docker build -t "${IMAGE}" .
+          docker push "${IMAGE}"
+          echo "IMAGE=${IMAGE}" >> "${GITHUB_ENV}"
+
+      - name: Deploy to Cloud Run with Secret Manager and bounded scaling
+        run: |
+          CLOUDSDK_CORE_INTERACTIVE_UX_STYLE=OFF gcloud run deploy "${SERVICE_NAME}" \
+            --project="${PROJECT_ID}" \
+            --region="${REGION}" \
+            --image="${IMAGE}" \
+            --service-account="${RUNTIME_SA}" \
+            --set-env-vars="APP_ENV=prod,LLM_MODE=gemini,LANGGRAPH_RECURSION_LIMIT=12,RATE_LIMIT_RPM=60" \
+            --set-secrets="GEMINI_API_KEY=GEMINI_API_KEY:latest" \
+            --min-instances=0 \
+            --max-instances=3 \
+            --memory=1Gi \
+            --timeout=60s \
+            --allow-unauthenticated \
+            --quiet
+
+      - name: Verify live /readyz endpoint
+        run: |
+          URL=$(gcloud run services describe "${SERVICE_NAME}" \
+            --project="${PROJECT_ID}" \
+            --region="${REGION}" \
+            --format="value(status.url)" \
+            --quiet)
+          echo "Deployed URL: ${URL}"
+          curl -fsS "${URL}/readyz" | tee /dev/stderr

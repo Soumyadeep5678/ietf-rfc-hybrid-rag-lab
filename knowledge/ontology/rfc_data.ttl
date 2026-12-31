@@ -1,0 +1,2630 @@
+@prefix ietf: <https://ietf-lab.example.org/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+ietf:rfc_5849 a ietf:RFC ;
+    ietf:rfcNumber 5849 ;
+    ietf:title "The OAuth 1.0 Protocol" ;
+    ietf:pubYear 2010 ;
+    ietf:hasStatus "HISTORIC" .
+
+ietf:rfc_7797 a ietf:RFC ;
+    ietf:rfcNumber 7797 ;
+    ietf:title "JSON Web Signature (JWS) Unencoded Payload Option" ;
+    ietf:pubYear 2016 ;
+    ietf:hasStatus "PROPOSED STANDARD" .
+
+ietf:rfc_8725 a ietf:RFC ;
+    ietf:rfcNumber 8725 ;
+    ietf:title "JSON Web Token Best Current Practices" ;
+    ietf:pubYear 2020 ;
+    ietf:hasStatus "BEST CURRENT PRACTICE" .
+
+ietf:rfc_8996 a ietf:RFC ;
+    ietf:rfcNumber 8996 ;
+    ietf:title "Deprecating TLS 1.0 and TLS 1.1" ;
+    ietf:pubYear 2021 ;
+    ietf:hasStatus "BEST CURRENT PRACTICE" .
+
+ietf:rfc_6749 a ietf:RFC ;
+    ietf:rfcNumber 6749 ;
+    ietf:title "The OAuth 2.0 Authorization Framework" ;
+    ietf:pubYear 2012 ;
+    ietf:hasStatus "PROPOSED STANDARD"
+    ; ietf:obsoletes ietf:rfc_5849 .
+
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_1 .
+ietf:sec_6749_1 a ietf:Section ;
+    ietf:sectionNumber "1" ;
+    ietf:title "Introduction" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_1_1 .
+ietf:sec_6749_1_1 a ietf:Section ;
+    ietf:sectionNumber "1.1" ;
+    ietf:title "Roles" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_1_2 .
+ietf:sec_6749_1_2 a ietf:Section ;
+    ietf:sectionNumber "1.2" ;
+    ietf:title "Protocol Flow" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_1_3 .
+ietf:sec_6749_1_3 a ietf:Section ;
+    ietf:sectionNumber "1.3" ;
+    ietf:title "Authorization Grant" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_1_3_1 .
+ietf:sec_6749_1_3_1 a ietf:Section ;
+    ietf:sectionNumber "1.3.1" ;
+    ietf:title "Authorization Code" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_1_3_2 .
+ietf:sec_6749_1_3_2 a ietf:Section ;
+    ietf:sectionNumber "1.3.2" ;
+    ietf:title "Implicit" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_1_3_3 .
+ietf:sec_6749_1_3_3 a ietf:Section ;
+    ietf:sectionNumber "1.3.3" ;
+    ietf:title "Resource Owner Password Credentials" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_1_3_4 .
+ietf:sec_6749_1_3_4 a ietf:Section ;
+    ietf:sectionNumber "1.3.4" ;
+    ietf:title "Client Credentials" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_1_4 .
+ietf:sec_6749_1_4 a ietf:Section ;
+    ietf:sectionNumber "1.4" ;
+    ietf:title "Access Token" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_1_5 .
+ietf:sec_6749_1_5 a ietf:Section ;
+    ietf:sectionNumber "1.5" ;
+    ietf:title "Refresh Token" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_1_6 .
+ietf:sec_6749_1_6 a ietf:Section ;
+    ietf:sectionNumber "1.6" ;
+    ietf:title "TLS Version" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_1_7 .
+ietf:sec_6749_1_7 a ietf:Section ;
+    ietf:sectionNumber "1.7" ;
+    ietf:title "HTTP Redirections" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_1_8 .
+ietf:sec_6749_1_8 a ietf:Section ;
+    ietf:sectionNumber "1.8" ;
+    ietf:title "Interoperability" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_1_9 .
+ietf:sec_6749_1_9 a ietf:Section ;
+    ietf:sectionNumber "1.9" ;
+    ietf:title "Notational Conventions" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_2 .
+ietf:sec_6749_2 a ietf:Section ;
+    ietf:sectionNumber "2" ;
+    ietf:title "Client Registration" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_2_1 .
+ietf:sec_6749_2_1 a ietf:Section ;
+    ietf:sectionNumber "2.1" ;
+    ietf:title "Client Types" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_2_2 .
+ietf:sec_6749_2_2 a ietf:Section ;
+    ietf:sectionNumber "2.2" ;
+    ietf:title "Client Identifier" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_2_3 .
+ietf:sec_6749_2_3 a ietf:Section ;
+    ietf:sectionNumber "2.3" ;
+    ietf:title "Client Authentication" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_2_3_1 .
+ietf:sec_6749_2_3_1 a ietf:Section ;
+    ietf:sectionNumber "2.3.1" ;
+    ietf:title "Client Password" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_2_3_2 .
+ietf:sec_6749_2_3_2 a ietf:Section ;
+    ietf:sectionNumber "2.3.2" ;
+    ietf:title "Other Authentication Methods" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_2_4 .
+ietf:sec_6749_2_4 a ietf:Section ;
+    ietf:sectionNumber "2.4" ;
+    ietf:title "Unregistered Clients" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_3 .
+ietf:sec_6749_3 a ietf:Section ;
+    ietf:sectionNumber "3" ;
+    ietf:title "Protocol Endpoints" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_3_1 .
+ietf:sec_6749_3_1 a ietf:Section ;
+    ietf:sectionNumber "3.1" ;
+    ietf:title "Authorization Endpoint" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_3_1_1 .
+ietf:sec_6749_3_1_1 a ietf:Section ;
+    ietf:sectionNumber "3.1.1" ;
+    ietf:title "Response Type" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_3_1_2 .
+ietf:sec_6749_3_1_2 a ietf:Section ;
+    ietf:sectionNumber "3.1.2" ;
+    ietf:title "Redirection Endpoint" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_3_1_2_1 .
+ietf:sec_6749_3_1_2_1 a ietf:Section ;
+    ietf:sectionNumber "3.1.2.1" ;
+    ietf:title "Endpoint Request Confidentiality" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_3_1_2_2 .
+ietf:sec_6749_3_1_2_2 a ietf:Section ;
+    ietf:sectionNumber "3.1.2.2" ;
+    ietf:title "Registration Requirements" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_3_1_2_3 .
+ietf:sec_6749_3_1_2_3 a ietf:Section ;
+    ietf:sectionNumber "3.1.2.3" ;
+    ietf:title "Dynamic Configuration" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_3_1_2_4 .
+ietf:sec_6749_3_1_2_4 a ietf:Section ;
+    ietf:sectionNumber "3.1.2.4" ;
+    ietf:title "Invalid Endpoint" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_3_1_2_5 .
+ietf:sec_6749_3_1_2_5 a ietf:Section ;
+    ietf:sectionNumber "3.1.2.5" ;
+    ietf:title "Endpoint Content" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_3_2 .
+ietf:sec_6749_3_2 a ietf:Section ;
+    ietf:sectionNumber "3.2" ;
+    ietf:title "Token Endpoint" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_3_2_1 .
+ietf:sec_6749_3_2_1 a ietf:Section ;
+    ietf:sectionNumber "3.2.1" ;
+    ietf:title "Client Authentication" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_3_3 .
+ietf:sec_6749_3_3 a ietf:Section ;
+    ietf:sectionNumber "3.3" ;
+    ietf:title "Access Token Scope" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_4 .
+ietf:sec_6749_4 a ietf:Section ;
+    ietf:sectionNumber "4" ;
+    ietf:title "Obtaining Authorization" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_4_1 .
+ietf:sec_6749_4_1 a ietf:Section ;
+    ietf:sectionNumber "4.1" ;
+    ietf:title "Authorization Code Grant" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_4_1_1 .
+ietf:sec_6749_4_1_1 a ietf:Section ;
+    ietf:sectionNumber "4.1.1" ;
+    ietf:title "Authorization Request" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_4_1_2 .
+ietf:sec_6749_4_1_2 a ietf:Section ;
+    ietf:sectionNumber "4.1.2" ;
+    ietf:title "Authorization Response" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_4_1_2_1 .
+ietf:sec_6749_4_1_2_1 a ietf:Section ;
+    ietf:sectionNumber "4.1.2.1" ;
+    ietf:title "Error Response" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_4_1_3 .
+ietf:sec_6749_4_1_3 a ietf:Section ;
+    ietf:sectionNumber "4.1.3" ;
+    ietf:title "Access Token Request" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_4_1_4 .
+ietf:sec_6749_4_1_4 a ietf:Section ;
+    ietf:sectionNumber "4.1.4" ;
+    ietf:title "Access Token Response" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_4_2 .
+ietf:sec_6749_4_2 a ietf:Section ;
+    ietf:sectionNumber "4.2" ;
+    ietf:title "Implicit Grant" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_4_2_1 .
+ietf:sec_6749_4_2_1 a ietf:Section ;
+    ietf:sectionNumber "4.2.1" ;
+    ietf:title "Authorization Request" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_4_2_2 .
+ietf:sec_6749_4_2_2 a ietf:Section ;
+    ietf:sectionNumber "4.2.2" ;
+    ietf:title "Access Token Response" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_4_2_2_1 .
+ietf:sec_6749_4_2_2_1 a ietf:Section ;
+    ietf:sectionNumber "4.2.2.1" ;
+    ietf:title "Error Response" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_4_3 .
+ietf:sec_6749_4_3 a ietf:Section ;
+    ietf:sectionNumber "4.3" ;
+    ietf:title "Resource Owner Password Credentials Grant" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_4_3_1 .
+ietf:sec_6749_4_3_1 a ietf:Section ;
+    ietf:sectionNumber "4.3.1" ;
+    ietf:title "Authorization Request and Response" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_4_3_2 .
+ietf:sec_6749_4_3_2 a ietf:Section ;
+    ietf:sectionNumber "4.3.2" ;
+    ietf:title "Access Token Request" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_4_3_3 .
+ietf:sec_6749_4_3_3 a ietf:Section ;
+    ietf:sectionNumber "4.3.3" ;
+    ietf:title "Access Token Response" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_4_4 .
+ietf:sec_6749_4_4 a ietf:Section ;
+    ietf:sectionNumber "4.4" ;
+    ietf:title "Client Credentials Grant" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_4_4_1 .
+ietf:sec_6749_4_4_1 a ietf:Section ;
+    ietf:sectionNumber "4.4.1" ;
+    ietf:title "Authorization Request and Response" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_4_4_2 .
+ietf:sec_6749_4_4_2 a ietf:Section ;
+    ietf:sectionNumber "4.4.2" ;
+    ietf:title "Access Token Request" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_4_4_3 .
+ietf:sec_6749_4_4_3 a ietf:Section ;
+    ietf:sectionNumber "4.4.3" ;
+    ietf:title "Access Token Response" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_4_5 .
+ietf:sec_6749_4_5 a ietf:Section ;
+    ietf:sectionNumber "4.5" ;
+    ietf:title "Extension Grants" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_5 .
+ietf:sec_6749_5 a ietf:Section ;
+    ietf:sectionNumber "5" ;
+    ietf:title "Issuing an Access Token" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_5_1 .
+ietf:sec_6749_5_1 a ietf:Section ;
+    ietf:sectionNumber "5.1" ;
+    ietf:title "Successful Response" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_5_2 .
+ietf:sec_6749_5_2 a ietf:Section ;
+    ietf:sectionNumber "5.2" ;
+    ietf:title "Error Response" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_6 .
+ietf:sec_6749_6 a ietf:Section ;
+    ietf:sectionNumber "6" ;
+    ietf:title "Refreshing an Access Token" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_7 .
+ietf:sec_6749_7 a ietf:Section ;
+    ietf:sectionNumber "7" ;
+    ietf:title "Accessing Protected Resources" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_7_1 .
+ietf:sec_6749_7_1 a ietf:Section ;
+    ietf:sectionNumber "7.1" ;
+    ietf:title "Access Token Types" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_7_2 .
+ietf:sec_6749_7_2 a ietf:Section ;
+    ietf:sectionNumber "7.2" ;
+    ietf:title "Error Response" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_8_1 .
+ietf:sec_6749_8_1 a ietf:Section ;
+    ietf:sectionNumber "8.1" ;
+    ietf:title "Defining Access Token Types" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_8_2 .
+ietf:sec_6749_8_2 a ietf:Section ;
+    ietf:sectionNumber "8.2" ;
+    ietf:title "Defining New Endpoint Parameters" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_8_3 .
+ietf:sec_6749_8_3 a ietf:Section ;
+    ietf:sectionNumber "8.3" ;
+    ietf:title "Defining New Authorization Grant Types" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_8_4 .
+ietf:sec_6749_8_4 a ietf:Section ;
+    ietf:sectionNumber "8.4" ;
+    ietf:title "Defining New Authorization Endpoint Response Types" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_8_5 .
+ietf:sec_6749_8_5 a ietf:Section ;
+    ietf:sectionNumber "8.5" ;
+    ietf:title "Defining Additional Error Codes" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_9 .
+ietf:sec_6749_9 a ietf:Section ;
+    ietf:sectionNumber "9" ;
+    ietf:title "Native Applications" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_10 .
+ietf:sec_6749_10 a ietf:Section ;
+    ietf:sectionNumber "10" ;
+    ietf:title "Security Considerations" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_10_1 .
+ietf:sec_6749_10_1 a ietf:Section ;
+    ietf:sectionNumber "10.1" ;
+    ietf:title "Client Authentication" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_10_2 .
+ietf:sec_6749_10_2 a ietf:Section ;
+    ietf:sectionNumber "10.2" ;
+    ietf:title "Client Impersonation" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_10_3 .
+ietf:sec_6749_10_3 a ietf:Section ;
+    ietf:sectionNumber "10.3" ;
+    ietf:title "Access Tokens" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_10_4 .
+ietf:sec_6749_10_4 a ietf:Section ;
+    ietf:sectionNumber "10.4" ;
+    ietf:title "Refresh Tokens" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_10_5 .
+ietf:sec_6749_10_5 a ietf:Section ;
+    ietf:sectionNumber "10.5" ;
+    ietf:title "Authorization Codes" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_10_6 .
+ietf:sec_6749_10_6 a ietf:Section ;
+    ietf:sectionNumber "10.6" ;
+    ietf:title "Authorization Code Redirection URI Manipulation" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_10_7 .
+ietf:sec_6749_10_7 a ietf:Section ;
+    ietf:sectionNumber "10.7" ;
+    ietf:title "Resource Owner Password Credentials" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_10_8 .
+ietf:sec_6749_10_8 a ietf:Section ;
+    ietf:sectionNumber "10.8" ;
+    ietf:title "Request Confidentiality" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_10_9 .
+ietf:sec_6749_10_9 a ietf:Section ;
+    ietf:sectionNumber "10.9" ;
+    ietf:title "Ensuring Endpoint Authenticity" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_10_10 .
+ietf:sec_6749_10_10 a ietf:Section ;
+    ietf:sectionNumber "10.10" ;
+    ietf:title "Credentials-Guessing Attacks" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_10_11 .
+ietf:sec_6749_10_11 a ietf:Section ;
+    ietf:sectionNumber "10.11" ;
+    ietf:title "Phishing Attacks" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_10_12 .
+ietf:sec_6749_10_12 a ietf:Section ;
+    ietf:sectionNumber "10.12" ;
+    ietf:title "Cross-Site Request Forgery" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_10_13 .
+ietf:sec_6749_10_13 a ietf:Section ;
+    ietf:sectionNumber "10.13" ;
+    ietf:title "Clickjacking" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_10_14 .
+ietf:sec_6749_10_14 a ietf:Section ;
+    ietf:sectionNumber "10.14" ;
+    ietf:title "Code Injection and Input Validation" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_10_15 .
+ietf:sec_6749_10_15 a ietf:Section ;
+    ietf:sectionNumber "10.15" ;
+    ietf:title "Open Redirectors" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_10_16 .
+ietf:sec_6749_10_16 a ietf:Section ;
+    ietf:sectionNumber "10.16" ;
+    ietf:title "Misuse of Access Token to Impersonate Resource Owner in Implicit Flow" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_11_1 .
+ietf:sec_6749_11_1 a ietf:Section ;
+    ietf:sectionNumber "11.1" ;
+    ietf:title "OAuth Access Token Types Registry" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_11_1_1 .
+ietf:sec_6749_11_1_1 a ietf:Section ;
+    ietf:sectionNumber "11.1.1" ;
+    ietf:title "Registration Template" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_11_2 .
+ietf:sec_6749_11_2 a ietf:Section ;
+    ietf:sectionNumber "11.2" ;
+    ietf:title "OAuth Parameters Registry" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_11_2_1 .
+ietf:sec_6749_11_2_1 a ietf:Section ;
+    ietf:sectionNumber "11.2.1" ;
+    ietf:title "Registration Template" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_11_2_2 .
+ietf:sec_6749_11_2_2 a ietf:Section ;
+    ietf:sectionNumber "11.2.2" ;
+    ietf:title "Initial Registry Contents" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_11_3 .
+ietf:sec_6749_11_3 a ietf:Section ;
+    ietf:sectionNumber "11.3" ;
+    ietf:title "OAuth Authorization Endpoint Response Types Registry" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_11_3_1 .
+ietf:sec_6749_11_3_1 a ietf:Section ;
+    ietf:sectionNumber "11.3.1" ;
+    ietf:title "Registration Template" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_11_3_2 .
+ietf:sec_6749_11_3_2 a ietf:Section ;
+    ietf:sectionNumber "11.3.2" ;
+    ietf:title "Initial Registry Contents" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_11_4 .
+ietf:sec_6749_11_4 a ietf:Section ;
+    ietf:sectionNumber "11.4" ;
+    ietf:title "OAuth Extensions Error Registry" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_11_4_1 .
+ietf:sec_6749_11_4_1 a ietf:Section ;
+    ietf:sectionNumber "11.4.1" ;
+    ietf:title "Registration Template" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_12_1 .
+ietf:sec_6749_12_1 a ietf:Section ;
+    ietf:sectionNumber "12.1" ;
+    ietf:title "Normative References" .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_12_2 .
+ietf:sec_6749_12_2 a ietf:Section ;
+    ietf:sectionNumber "12.2" ;
+    ietf:title "Informative References" .
+
+ietf:rfc_6750 a ietf:RFC ;
+    ietf:rfcNumber 6750 ;
+    ietf:title "The OAuth 2.0 Authorization Framework: Bearer Token Usage" ;
+    ietf:pubYear 2012 ;
+    ietf:hasStatus "PROPOSED STANDARD"
+    ; ietf:normativelyReferences ietf:rfc_6749 .
+
+ietf:rfc_6750 ietf:hasSection ietf:sec_6750_1 .
+ietf:sec_6750_1 a ietf:Section ;
+    ietf:sectionNumber "1" ;
+    ietf:title "Introduction" .
+ietf:rfc_6750 ietf:hasSection ietf:sec_6750_1_1 .
+ietf:sec_6750_1_1 a ietf:Section ;
+    ietf:sectionNumber "1.1" ;
+    ietf:title "Notational Conventions" .
+ietf:rfc_6750 ietf:hasSection ietf:sec_6750_1_2 .
+ietf:sec_6750_1_2 a ietf:Section ;
+    ietf:sectionNumber "1.2" ;
+    ietf:title "Terminology" .
+ietf:rfc_6750 ietf:hasSection ietf:sec_6750_1_3 .
+ietf:sec_6750_1_3 a ietf:Section ;
+    ietf:sectionNumber "1.3" ;
+    ietf:title "Overview" .
+ietf:rfc_6750 ietf:hasSection ietf:sec_6750_2 .
+ietf:sec_6750_2 a ietf:Section ;
+    ietf:sectionNumber "2" ;
+    ietf:title "Authenticated Requests" .
+ietf:rfc_6750 ietf:hasSection ietf:sec_6750_2_1 .
+ietf:sec_6750_2_1 a ietf:Section ;
+    ietf:sectionNumber "2.1" ;
+    ietf:title "Authorization Request Header Field" .
+ietf:rfc_6750 ietf:hasSection ietf:sec_6750_2_2 .
+ietf:sec_6750_2_2 a ietf:Section ;
+    ietf:sectionNumber "2.2" ;
+    ietf:title "Form-Encoded Body Parameter" .
+ietf:rfc_6750 ietf:hasSection ietf:sec_6750_2_3 .
+ietf:sec_6750_2_3 a ietf:Section ;
+    ietf:sectionNumber "2.3" ;
+    ietf:title "URI Query Parameter" .
+ietf:rfc_6750 ietf:hasSection ietf:sec_6750_3 .
+ietf:sec_6750_3 a ietf:Section ;
+    ietf:sectionNumber "3" ;
+    ietf:title "The WWW-Authenticate Response Header Field" .
+ietf:rfc_6750 ietf:hasSection ietf:sec_6750_3_1 .
+ietf:sec_6750_3_1 a ietf:Section ;
+    ietf:sectionNumber "3.1" ;
+    ietf:title "Error Codes" .
+ietf:rfc_6750 ietf:hasSection ietf:sec_6750_4 .
+ietf:sec_6750_4 a ietf:Section ;
+    ietf:sectionNumber "4" ;
+    ietf:title "Example Access Token Response" .
+ietf:rfc_6750 ietf:hasSection ietf:sec_6750_5 .
+ietf:sec_6750_5 a ietf:Section ;
+    ietf:sectionNumber "5" ;
+    ietf:title "Security Considerations" .
+ietf:rfc_6750 ietf:hasSection ietf:sec_6750_5_1 .
+ietf:sec_6750_5_1 a ietf:Section ;
+    ietf:sectionNumber "5.1" ;
+    ietf:title "Security Threats" .
+ietf:rfc_6750 ietf:hasSection ietf:sec_6750_5_2 .
+ietf:sec_6750_5_2 a ietf:Section ;
+    ietf:sectionNumber "5.2" ;
+    ietf:title "Threat Mitigation" .
+ietf:rfc_6750 ietf:hasSection ietf:sec_6750_5_3 .
+ietf:sec_6750_5_3 a ietf:Section ;
+    ietf:sectionNumber "5.3" ;
+    ietf:title "Summary of Recommendations" .
+ietf:rfc_6750 ietf:hasSection ietf:sec_6750_6_1 .
+ietf:sec_6750_6_1 a ietf:Section ;
+    ietf:sectionNumber "6.1" ;
+    ietf:title "OAuth Access Token Type Registration" .
+ietf:rfc_6750 ietf:hasSection ietf:sec_6750_6_1_1 .
+ietf:sec_6750_6_1_1 a ietf:Section ;
+    ietf:sectionNumber "6.1.1" ;
+    ietf:title "The \"Bearer\" OAuth Access Token Type" .
+ietf:rfc_6750 ietf:hasSection ietf:sec_6750_6_2 .
+ietf:sec_6750_6_2 a ietf:Section ;
+    ietf:sectionNumber "6.2" ;
+    ietf:title "OAuth Extensions Error Registration" .
+ietf:rfc_6750 ietf:hasSection ietf:sec_6750_6_2_1 .
+ietf:sec_6750_6_2_1 a ietf:Section ;
+    ietf:sectionNumber "6.2.1" ;
+    ietf:title "The \"invalid_request\" Error Value" .
+ietf:rfc_6750 ietf:hasSection ietf:sec_6750_6_2_2 .
+ietf:sec_6750_6_2_2 a ietf:Section ;
+    ietf:sectionNumber "6.2.2" ;
+    ietf:title "The \"invalid_token\" Error Value" .
+ietf:rfc_6750 ietf:hasSection ietf:sec_6750_6_2_3 .
+ietf:sec_6750_6_2_3 a ietf:Section ;
+    ietf:sectionNumber "6.2.3" ;
+    ietf:title "The \"insufficient_scope\" Error Value" .
+ietf:rfc_6750 ietf:hasSection ietf:sec_6750_7_1 .
+ietf:sec_6750_7_1 a ietf:Section ;
+    ietf:sectionNumber "7.1" ;
+    ietf:title "Normative References" .
+ietf:rfc_6750 ietf:hasSection ietf:sec_6750_7_2 .
+ietf:sec_6750_7_2 a ietf:Section ;
+    ietf:sectionNumber "7.2" ;
+    ietf:title "Informative References" .
+
+ietf:rfc_6819 a ietf:RFC ;
+    ietf:rfcNumber 6819 ;
+    ietf:title "OAuth 2.0 Threat Model and Security Considerations" ;
+    ietf:pubYear 2013 ;
+    ietf:hasStatus "INFORMATIONAL"
+    ; ietf:normativelyReferences ietf:rfc_6749
+    ; ietf:normativelyReferences ietf:rfc_6750 .
+
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_1 .
+ietf:sec_6819_1 a ietf:Section ;
+    ietf:sectionNumber "1" ;
+    ietf:title "Introduction" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_2_1 .
+ietf:sec_6819_2_1 a ietf:Section ;
+    ietf:sectionNumber "2.1" ;
+    ietf:title "Scope" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_2_2 .
+ietf:sec_6819_2_2 a ietf:Section ;
+    ietf:sectionNumber "2.2" ;
+    ietf:title "Attack Assumptions" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_2_3 .
+ietf:sec_6819_2_3 a ietf:Section ;
+    ietf:sectionNumber "2.3" ;
+    ietf:title "Architectural Assumptions" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_2_3_1 .
+ietf:sec_6819_2_3_1 a ietf:Section ;
+    ietf:sectionNumber "2.3.1" ;
+    ietf:title "Authorization Servers" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_2_3_2 .
+ietf:sec_6819_2_3_2 a ietf:Section ;
+    ietf:sectionNumber "2.3.2" ;
+    ietf:title "Resource Server" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_2_3_3 .
+ietf:sec_6819_2_3_3 a ietf:Section ;
+    ietf:sectionNumber "2.3.3" ;
+    ietf:title "Client" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_3 .
+ietf:sec_6819_3 a ietf:Section ;
+    ietf:sectionNumber "3" ;
+    ietf:title "Security Features" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_3_1 .
+ietf:sec_6819_3_1 a ietf:Section ;
+    ietf:sectionNumber "3.1" ;
+    ietf:title "Tokens" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_3_1_1 .
+ietf:sec_6819_3_1_1 a ietf:Section ;
+    ietf:sectionNumber "3.1.1" ;
+    ietf:title "Scope" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_3_1_2 .
+ietf:sec_6819_3_1_2 a ietf:Section ;
+    ietf:sectionNumber "3.1.2" ;
+    ietf:title "Limited Access Token Lifetime" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_3_2 .
+ietf:sec_6819_3_2 a ietf:Section ;
+    ietf:sectionNumber "3.2" ;
+    ietf:title "Access Token" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_3_3 .
+ietf:sec_6819_3_3 a ietf:Section ;
+    ietf:sectionNumber "3.3" ;
+    ietf:title "Refresh Token" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_3_4 .
+ietf:sec_6819_3_4 a ietf:Section ;
+    ietf:sectionNumber "3.4" ;
+    ietf:title "Authorization \"code\"" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_3_5 .
+ietf:sec_6819_3_5 a ietf:Section ;
+    ietf:sectionNumber "3.5" ;
+    ietf:title "Redirect URI" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_3_6 .
+ietf:sec_6819_3_6 a ietf:Section ;
+    ietf:sectionNumber "3.6" ;
+    ietf:title "\"state\" Parameter" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_3_7 .
+ietf:sec_6819_3_7 a ietf:Section ;
+    ietf:sectionNumber "3.7" ;
+    ietf:title "Client Identifier" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4 .
+ietf:sec_6819_4 a ietf:Section ;
+    ietf:sectionNumber "4" ;
+    ietf:title "Threat Model" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_1 .
+ietf:sec_6819_4_1 a ietf:Section ;
+    ietf:sectionNumber "4.1" ;
+    ietf:title "Clients" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_1_1 .
+ietf:sec_6819_4_1_1 a ietf:Section ;
+    ietf:sectionNumber "4.1.1" ;
+    ietf:title "Threat: Obtaining Client Secrets" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_1_2 .
+ietf:sec_6819_4_1_2 a ietf:Section ;
+    ietf:sectionNumber "4.1.2" ;
+    ietf:title "Threat: Obtaining Refresh Tokens" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_1_3 .
+ietf:sec_6819_4_1_3 a ietf:Section ;
+    ietf:sectionNumber "4.1.3" ;
+    ietf:title "Threat: Obtaining Access Tokens" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_1_4 .
+ietf:sec_6819_4_1_4 a ietf:Section ;
+    ietf:sectionNumber "4.1.4" ;
+    ietf:title "Threat: End-User Credentials Phished Using Compromised or Embedded Browser" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_1_5 .
+ietf:sec_6819_4_1_5 a ietf:Section ;
+    ietf:sectionNumber "4.1.5" ;
+    ietf:title "Threat: Open Redirectors on Client" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_2_1 .
+ietf:sec_6819_4_2_1 a ietf:Section ;
+    ietf:sectionNumber "4.2.1" ;
+    ietf:title "Threat: Password Phishing by Counterfeit Authorization Server" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_2_2 .
+ietf:sec_6819_4_2_2 a ietf:Section ;
+    ietf:sectionNumber "4.2.2" ;
+    ietf:title "Threat: User Unintentionally Grants Too Much Access Scope" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_2_3 .
+ietf:sec_6819_4_2_3 a ietf:Section ;
+    ietf:sectionNumber "4.2.3" ;
+    ietf:title "Threat: Malicious Client Obtains Existing Authorization by Fraud" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_2_4 .
+ietf:sec_6819_4_2_4 a ietf:Section ;
+    ietf:sectionNumber "4.2.4" ;
+    ietf:title "Threat: Open Redirector" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_3_1 .
+ietf:sec_6819_4_3_1 a ietf:Section ;
+    ietf:sectionNumber "4.3.1" ;
+    ietf:title "Threat: Eavesdropping Access Tokens" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_3_2 .
+ietf:sec_6819_4_3_2 a ietf:Section ;
+    ietf:sectionNumber "4.3.2" ;
+    ietf:title "Threat: Obtaining Access Tokens from Authorization Server Database" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_3_3 .
+ietf:sec_6819_4_3_3 a ietf:Section ;
+    ietf:sectionNumber "4.3.3" ;
+    ietf:title "Threat: Disclosure of Client Credentials during Transmission" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_3_4 .
+ietf:sec_6819_4_3_4 a ietf:Section ;
+    ietf:sectionNumber "4.3.4" ;
+    ietf:title "Threat: Obtaining Client Secret from Authorization Server Database" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_3_5 .
+ietf:sec_6819_4_3_5 a ietf:Section ;
+    ietf:sectionNumber "4.3.5" ;
+    ietf:title "Threat: Obtaining Client Secret by Online Guessing" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_4 .
+ietf:sec_6819_4_4 a ietf:Section ;
+    ietf:sectionNumber "4.4" ;
+    ietf:title "Obtaining Authorization" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_4_1_1 .
+ietf:sec_6819_4_4_1_1 a ietf:Section ;
+    ietf:sectionNumber "4.4.1.1" ;
+    ietf:title "Threat: Eavesdropping or Leaking Authorization \"codes\"" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_4_1_2 .
+ietf:sec_6819_4_4_1_2 a ietf:Section ;
+    ietf:sectionNumber "4.4.1.2" ;
+    ietf:title "Threat: Obtaining Authorization \"codes\" from Authorization Server Database" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_4_1_3 .
+ietf:sec_6819_4_4_1_3 a ietf:Section ;
+    ietf:sectionNumber "4.4.1.3" ;
+    ietf:title "Threat: Online Guessing of Authorization \"codes\"" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_4_1_4 .
+ietf:sec_6819_4_4_1_4 a ietf:Section ;
+    ietf:sectionNumber "4.4.1.4" ;
+    ietf:title "Threat: Malicious Client Obtains Authorization" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_4_1_5 .
+ietf:sec_6819_4_4_1_5 a ietf:Section ;
+    ietf:sectionNumber "4.4.1.5" ;
+    ietf:title "Threat: Authorization \"code\" Phishing" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_4_1_6 .
+ietf:sec_6819_4_4_1_6 a ietf:Section ;
+    ietf:sectionNumber "4.4.1.6" ;
+    ietf:title "Threat: User Session Impersonation" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_4_1_7 .
+ietf:sec_6819_4_4_1_7 a ietf:Section ;
+    ietf:sectionNumber "4.4.1.7" ;
+    ietf:title "Threat: Authorization \"code\" Leakage through Counterfeit Client" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_4_1_8 .
+ietf:sec_6819_4_4_1_8 a ietf:Section ;
+    ietf:sectionNumber "4.4.1.8" ;
+    ietf:title "Threat: CSRF Attack against redirect-uri" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_4_1_9 .
+ietf:sec_6819_4_4_1_9 a ietf:Section ;
+    ietf:sectionNumber "4.4.1.9" ;
+    ietf:title "Threat: Clickjacking Attack against Authorization" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_4_1_10 .
+ietf:sec_6819_4_4_1_10 a ietf:Section ;
+    ietf:sectionNumber "4.4.1.10" ;
+    ietf:title "Threat: Resource Owner Impersonation" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_4_1_11 .
+ietf:sec_6819_4_4_1_11 a ietf:Section ;
+    ietf:sectionNumber "4.4.1.11" ;
+    ietf:title "Threat: DoS Attacks That Exhaust Resources" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_4_1_12 .
+ietf:sec_6819_4_4_1_12 a ietf:Section ;
+    ietf:sectionNumber "4.4.1.12" ;
+    ietf:title "Threat: DoS Using Manufactured Authorization \"codes\"" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_4_1_13 .
+ietf:sec_6819_4_4_1_13 a ietf:Section ;
+    ietf:sectionNumber "4.4.1.13" ;
+    ietf:title "Threat: Code Substitution (OAuth Login)" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_4_2 .
+ietf:sec_6819_4_4_2 a ietf:Section ;
+    ietf:sectionNumber "4.4.2" ;
+    ietf:title "Implicit Grant" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_4_2_1 .
+ietf:sec_6819_4_4_2_1 a ietf:Section ;
+    ietf:sectionNumber "4.4.2.1" ;
+    ietf:title "Threat: Access Token Leak in Transport/Endpoints" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_4_2_2 .
+ietf:sec_6819_4_4_2_2 a ietf:Section ;
+    ietf:sectionNumber "4.4.2.2" ;
+    ietf:title "Threat: Access Token Leak in Browser History" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_4_2_3 .
+ietf:sec_6819_4_4_2_3 a ietf:Section ;
+    ietf:sectionNumber "4.4.2.3" ;
+    ietf:title "Threat: Malicious Client Obtains Authorization" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_4_2_4 .
+ietf:sec_6819_4_4_2_4 a ietf:Section ;
+    ietf:sectionNumber "4.4.2.4" ;
+    ietf:title "Threat: Manipulation of Scripts" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_4_2_5 .
+ietf:sec_6819_4_4_2_5 a ietf:Section ;
+    ietf:sectionNumber "4.4.2.5" ;
+    ietf:title "Threat: CSRF Attack against redirect-uri" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_4_2_6 .
+ietf:sec_6819_4_4_2_6 a ietf:Section ;
+    ietf:sectionNumber "4.4.2.6" ;
+    ietf:title "Threat: Token Substitution (OAuth Login)" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_4_3 .
+ietf:sec_6819_4_4_3 a ietf:Section ;
+    ietf:sectionNumber "4.4.3" ;
+    ietf:title "Resource Owner Password Credentials" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_4_3_1 .
+ietf:sec_6819_4_4_3_1 a ietf:Section ;
+    ietf:sectionNumber "4.4.3.1" ;
+    ietf:title "Threat: Accidental Exposure of Passwords at Client Site" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_4_3_2 .
+ietf:sec_6819_4_4_3_2 a ietf:Section ;
+    ietf:sectionNumber "4.4.3.2" ;
+    ietf:title "Threat: Client Obtains Scopes without End-User Authorization" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_4_3_3 .
+ietf:sec_6819_4_4_3_3 a ietf:Section ;
+    ietf:sectionNumber "4.4.3.3" ;
+    ietf:title "Threat: Client Obtains Refresh Token through Automatic Authorization" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_4_3_4 .
+ietf:sec_6819_4_4_3_4 a ietf:Section ;
+    ietf:sectionNumber "4.4.3.4" ;
+    ietf:title "Threat: Obtaining User Passwords on Transport" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_4_3_5 .
+ietf:sec_6819_4_4_3_5 a ietf:Section ;
+    ietf:sectionNumber "4.4.3.5" ;
+    ietf:title "Threat: Obtaining User Passwords from Authorization Server Database" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_4_3_6 .
+ietf:sec_6819_4_4_3_6 a ietf:Section ;
+    ietf:sectionNumber "4.4.3.6" ;
+    ietf:title "Threat: Online Guessing" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_4_4 .
+ietf:sec_6819_4_4_4 a ietf:Section ;
+    ietf:sectionNumber "4.4.4" ;
+    ietf:title "Client Credentials" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_5_1 .
+ietf:sec_6819_4_5_1 a ietf:Section ;
+    ietf:sectionNumber "4.5.1" ;
+    ietf:title "Threat: Eavesdropping Refresh Tokens from Authorization Server" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_5_2 .
+ietf:sec_6819_4_5_2 a ietf:Section ;
+    ietf:sectionNumber "4.5.2" ;
+    ietf:title "Threat: Obtaining Refresh Token from Authorization Server Database" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_5_3 .
+ietf:sec_6819_4_5_3 a ietf:Section ;
+    ietf:sectionNumber "4.5.3" ;
+    ietf:title "Threat: Obtaining Refresh Token by Online Guessing" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_5_4 .
+ietf:sec_6819_4_5_4 a ietf:Section ;
+    ietf:sectionNumber "4.5.4" ;
+    ietf:title "Threat: Refresh Token Phishing by Counterfeit Authorization Server" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_6_1 .
+ietf:sec_6819_4_6_1 a ietf:Section ;
+    ietf:sectionNumber "4.6.1" ;
+    ietf:title "Threat: Eavesdropping Access Tokens on Transport" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_6_2 .
+ietf:sec_6819_4_6_2 a ietf:Section ;
+    ietf:sectionNumber "4.6.2" ;
+    ietf:title "Threat: Replay of Authorized Resource Server Requests" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_6_3 .
+ietf:sec_6819_4_6_3 a ietf:Section ;
+    ietf:sectionNumber "4.6.3" ;
+    ietf:title "Threat: Guessing Access Tokens" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_6_4 .
+ietf:sec_6819_4_6_4 a ietf:Section ;
+    ietf:sectionNumber "4.6.4" ;
+    ietf:title "Threat: Access Token Phishing by Counterfeit Resource Server" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_6_5 .
+ietf:sec_6819_4_6_5 a ietf:Section ;
+    ietf:sectionNumber "4.6.5" ;
+    ietf:title "Threat: Abuse of Token by Legitimate Resource Server or Client" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_6_6 .
+ietf:sec_6819_4_6_6 a ietf:Section ;
+    ietf:sectionNumber "4.6.6" ;
+    ietf:title "Threat: Leak of Confidential Data in HTTP Proxies" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_4_6_7 .
+ietf:sec_6819_4_6_7 a ietf:Section ;
+    ietf:sectionNumber "4.6.7" ;
+    ietf:title "Threat: Token Leakage via Log Files and HTTP Referrers" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5 .
+ietf:sec_6819_5 a ietf:Section ;
+    ietf:sectionNumber "5" ;
+    ietf:title "Security Considerations" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_1 .
+ietf:sec_6819_5_1 a ietf:Section ;
+    ietf:sectionNumber "5.1" ;
+    ietf:title "General" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_1_1 .
+ietf:sec_6819_5_1_1 a ietf:Section ;
+    ietf:sectionNumber "5.1.1" ;
+    ietf:title "Ensure Confidentiality of Requests" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_1_2 .
+ietf:sec_6819_5_1_2 a ietf:Section ;
+    ietf:sectionNumber "5.1.2" ;
+    ietf:title "Utilize Server Authentication" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_1_3 .
+ietf:sec_6819_5_1_3 a ietf:Section ;
+    ietf:sectionNumber "5.1.3" ;
+    ietf:title "Always Keep the Resource Owner Informed" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_1_4 .
+ietf:sec_6819_5_1_4 a ietf:Section ;
+    ietf:sectionNumber "5.1.4" ;
+    ietf:title "Credentials" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_1_4_1 .
+ietf:sec_6819_5_1_4_1 a ietf:Section ;
+    ietf:sectionNumber "5.1.4.1" ;
+    ietf:title "Enforce Credential Storage Protection Best Practices" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_1_4_1_1 .
+ietf:sec_6819_5_1_4_1_1 a ietf:Section ;
+    ietf:sectionNumber "5.1.4.1.1" ;
+    ietf:title "Enforce Standard System Security Means" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_1_4_1_2 .
+ietf:sec_6819_5_1_4_1_2 a ietf:Section ;
+    ietf:sectionNumber "5.1.4.1.2" ;
+    ietf:title "Enforce Standard SQL Injection Countermeasures" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_1_4_1_3 .
+ietf:sec_6819_5_1_4_1_3 a ietf:Section ;
+    ietf:sectionNumber "5.1.4.1.3" ;
+    ietf:title "No Cleartext Storage of Credentials" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_1_4_1_4 .
+ietf:sec_6819_5_1_4_1_4 a ietf:Section ;
+    ietf:sectionNumber "5.1.4.1.4" ;
+    ietf:title "Encryption of Credentials" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_1_4_1_5 .
+ietf:sec_6819_5_1_4_1_5 a ietf:Section ;
+    ietf:sectionNumber "5.1.4.1.5" ;
+    ietf:title "Use of Asymmetric Cryptography" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_1_4_2_1 .
+ietf:sec_6819_5_1_4_2_1 a ietf:Section ;
+    ietf:sectionNumber "5.1.4.2.1" ;
+    ietf:title "Utilize Secure Password Policy" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_1_4_2_2 .
+ietf:sec_6819_5_1_4_2_2 a ietf:Section ;
+    ietf:sectionNumber "5.1.4.2.2" ;
+    ietf:title "Use High Entropy for Secrets" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_1_4_2_3 .
+ietf:sec_6819_5_1_4_2_3 a ietf:Section ;
+    ietf:sectionNumber "5.1.4.2.3" ;
+    ietf:title "Lock Accounts" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_1_4_2_4 .
+ietf:sec_6819_5_1_4_2_4 a ietf:Section ;
+    ietf:sectionNumber "5.1.4.2.4" ;
+    ietf:title "Use Tar Pit" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_1_4_2_5 .
+ietf:sec_6819_5_1_4_2_5 a ietf:Section ;
+    ietf:sectionNumber "5.1.4.2.5" ;
+    ietf:title "Use CAPTCHAs" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_1_5_1 .
+ietf:sec_6819_5_1_5_1 a ietf:Section ;
+    ietf:sectionNumber "5.1.5.1" ;
+    ietf:title "Limit Token Scope" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_1_5_2 .
+ietf:sec_6819_5_1_5_2 a ietf:Section ;
+    ietf:sectionNumber "5.1.5.2" ;
+    ietf:title "Determine Expiration Time" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_1_5_3 .
+ietf:sec_6819_5_1_5_3 a ietf:Section ;
+    ietf:sectionNumber "5.1.5.3" ;
+    ietf:title "Use Short Expiration Time" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_1_5_4 .
+ietf:sec_6819_5_1_5_4 a ietf:Section ;
+    ietf:sectionNumber "5.1.5.4" ;
+    ietf:title "Limit Number of Usages or One-Time Usage" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_1_5_5 .
+ietf:sec_6819_5_1_5_5 a ietf:Section ;
+    ietf:sectionNumber "5.1.5.5" ;
+    ietf:title "Bind Tokens to a Particular Resource Server (Audience)" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_1_5_6 .
+ietf:sec_6819_5_1_5_6 a ietf:Section ;
+    ietf:sectionNumber "5.1.5.6" ;
+    ietf:title "Use Endpoint Address as Token Audience" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_1_5_7 .
+ietf:sec_6819_5_1_5_7 a ietf:Section ;
+    ietf:sectionNumber "5.1.5.7" ;
+    ietf:title "Use Explicitly Defined Scopes for Audience and Tokens" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_1_5_8 .
+ietf:sec_6819_5_1_5_8 a ietf:Section ;
+    ietf:sectionNumber "5.1.5.8" ;
+    ietf:title "Bind Token to Client id" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_1_5_9 .
+ietf:sec_6819_5_1_5_9 a ietf:Section ;
+    ietf:sectionNumber "5.1.5.9" ;
+    ietf:title "Sign Self-Contained Tokens" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_1_5_10 .
+ietf:sec_6819_5_1_5_10 a ietf:Section ;
+    ietf:sectionNumber "5.1.5.10" ;
+    ietf:title "Encrypt Token Content" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_1_5_11 .
+ietf:sec_6819_5_1_5_11 a ietf:Section ;
+    ietf:sectionNumber "5.1.5.11" ;
+    ietf:title "Adopt a Standard Assertion Format" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_1_6 .
+ietf:sec_6819_5_1_6 a ietf:Section ;
+    ietf:sectionNumber "5.1.6" ;
+    ietf:title "Access Tokens" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_2 .
+ietf:sec_6819_5_2 a ietf:Section ;
+    ietf:sectionNumber "5.2" ;
+    ietf:title "Authorization Server" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_2_1_1 .
+ietf:sec_6819_5_2_1_1 a ietf:Section ;
+    ietf:sectionNumber "5.2.1.1" ;
+    ietf:title "Automatic Revocation of Derived Tokens If Abuse Is Detected" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_2_2_1 .
+ietf:sec_6819_5_2_2_1 a ietf:Section ;
+    ietf:sectionNumber "5.2.2.1" ;
+    ietf:title "Restricted Issuance of Refresh Tokens" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_2_2_2 .
+ietf:sec_6819_5_2_2_2 a ietf:Section ;
+    ietf:sectionNumber "5.2.2.2" ;
+    ietf:title "Binding of Refresh Token to \"client_id\"" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_2_2_3 .
+ietf:sec_6819_5_2_2_3 a ietf:Section ;
+    ietf:sectionNumber "5.2.2.3" ;
+    ietf:title "Refresh Token Rotation" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_2_2_4 .
+ietf:sec_6819_5_2_2_4 a ietf:Section ;
+    ietf:sectionNumber "5.2.2.4" ;
+    ietf:title "Revocation of Refresh Tokens" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_2_2_5 .
+ietf:sec_6819_5_2_2_5 a ietf:Section ;
+    ietf:sectionNumber "5.2.2.5" ;
+    ietf:title "Device Identification" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_2_2_6 .
+ietf:sec_6819_5_2_2_6 a ietf:Section ;
+    ietf:sectionNumber "5.2.2.6" ;
+    ietf:title "X-FRAME-OPTIONS Header" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_2_3 .
+ietf:sec_6819_5_2_3 a ietf:Section ;
+    ietf:sectionNumber "5.2.3" ;
+    ietf:title "Client Authentication and Authorization" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_2_3_1 .
+ietf:sec_6819_5_2_3_1 a ietf:Section ;
+    ietf:sectionNumber "5.2.3.1" ;
+    ietf:title "Don't Issue Secrets to Clients with Inappropriate Security Policy" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_2_3_2 .
+ietf:sec_6819_5_2_3_2 a ietf:Section ;
+    ietf:sectionNumber "5.2.3.2" ;
+    ietf:title "Require User Consent for Public Clients without Secret" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_2_3_3 .
+ietf:sec_6819_5_2_3_3 a ietf:Section ;
+    ietf:sectionNumber "5.2.3.3" ;
+    ietf:title "Issue a \"client_id\" Only in Combination with \"redirect_uri\"" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_2_3_4 .
+ietf:sec_6819_5_2_3_4 a ietf:Section ;
+    ietf:sectionNumber "5.2.3.4" ;
+    ietf:title "Issue Installation-Specific Client Secrets" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_2_3_5 .
+ietf:sec_6819_5_2_3_5 a ietf:Section ;
+    ietf:sectionNumber "5.2.3.5" ;
+    ietf:title "Validate Pre-Registered \"redirect_uri\"" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_2_3_6 .
+ietf:sec_6819_5_2_3_6 a ietf:Section ;
+    ietf:sectionNumber "5.2.3.6" ;
+    ietf:title "Revoke Client Secrets" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_2_3_7 .
+ietf:sec_6819_5_2_3_7 a ietf:Section ;
+    ietf:sectionNumber "5.2.3.7" ;
+    ietf:title "Use Strong Client Authentication (e.g., client_assertion/ client_token)" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_2_4 .
+ietf:sec_6819_5_2_4 a ietf:Section ;
+    ietf:sectionNumber "5.2.4" ;
+    ietf:title "End-User Authorization" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_2_4_1 .
+ietf:sec_6819_5_2_4_1 a ietf:Section ;
+    ietf:sectionNumber "5.2.4.1" ;
+    ietf:title "Automatic Processing of Repeated Authorizations Requires Client Validation" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_2_4_2 .
+ietf:sec_6819_5_2_4_2 a ietf:Section ;
+    ietf:sectionNumber "5.2.4.2" ;
+    ietf:title "Informed Decisions Based on Transparency" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_2_4_3 .
+ietf:sec_6819_5_2_4_3 a ietf:Section ;
+    ietf:sectionNumber "5.2.4.3" ;
+    ietf:title "Validation of Client Properties by End User" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_2_4_4 .
+ietf:sec_6819_5_2_4_4 a ietf:Section ;
+    ietf:sectionNumber "5.2.4.4" ;
+    ietf:title "Binding of Authorization \"code\" to \"client_id\"" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_2_4_5 .
+ietf:sec_6819_5_2_4_5 a ietf:Section ;
+    ietf:sectionNumber "5.2.4.5" ;
+    ietf:title "Binding of Authorization \"code\" to \"redirect_uri\"" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_3 .
+ietf:sec_6819_5_3 a ietf:Section ;
+    ietf:sectionNumber "5.3" ;
+    ietf:title "Client App Security" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_3_1 .
+ietf:sec_6819_5_3_1 a ietf:Section ;
+    ietf:sectionNumber "5.3.1" ;
+    ietf:title "Don't Store Credentials in Code or Resources Bundled with Software Packages" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_3_2 .
+ietf:sec_6819_5_3_2 a ietf:Section ;
+    ietf:sectionNumber "5.3.2" ;
+    ietf:title "Use Standard Web Server Protection Measures (for Config Files and Databases)" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_3_3 .
+ietf:sec_6819_5_3_3 a ietf:Section ;
+    ietf:sectionNumber "5.3.3" ;
+    ietf:title "Store Secrets in Secure Storage" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_3_4 .
+ietf:sec_6819_5_3_4 a ietf:Section ;
+    ietf:sectionNumber "5.3.4" ;
+    ietf:title "Utilize Device Lock to Prevent Unauthorized Device Access" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_3_5 .
+ietf:sec_6819_5_3_5 a ietf:Section ;
+    ietf:sectionNumber "5.3.5" ;
+    ietf:title "Link the \"state\" Parameter to User Agent Session" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_4 .
+ietf:sec_6819_5_4 a ietf:Section ;
+    ietf:sectionNumber "5.4" ;
+    ietf:title "Resource Servers" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_4_1 .
+ietf:sec_6819_5_4_1 a ietf:Section ;
+    ietf:sectionNumber "5.4.1" ;
+    ietf:title "Authorization Headers" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_4_2 .
+ietf:sec_6819_5_4_2 a ietf:Section ;
+    ietf:sectionNumber "5.4.2" ;
+    ietf:title "Authenticated Requests" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_4_3 .
+ietf:sec_6819_5_4_3 a ietf:Section ;
+    ietf:sectionNumber "5.4.3" ;
+    ietf:title "Signed Requests" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_5 .
+ietf:sec_6819_5_5 a ietf:Section ;
+    ietf:sectionNumber "5.5" ;
+    ietf:title "A Word on User Interaction and User-Installed Apps" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_6 .
+ietf:sec_6819_6 a ietf:Section ;
+    ietf:sectionNumber "6" ;
+    ietf:title "Acknowledgements" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_7_1 .
+ietf:sec_6819_7_1 a ietf:Section ;
+    ietf:sectionNumber "7.1" ;
+    ietf:title "Normative References" .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_7_2 .
+ietf:sec_6819_7_2 a ietf:Section ;
+    ietf:sectionNumber "7.2" ;
+    ietf:title "Informative References" .
+
+ietf:rfc_7009 a ietf:RFC ;
+    ietf:rfcNumber 7009 ;
+    ietf:title "OAuth 2.0 Token Revocation" ;
+    ietf:pubYear 2013 ;
+    ietf:hasStatus "PROPOSED STANDARD"
+    ; ietf:normativelyReferences ietf:rfc_6749 .
+
+ietf:rfc_7009 ietf:hasSection ietf:sec_7009_1 .
+ietf:sec_7009_1 a ietf:Section ;
+    ietf:sectionNumber "1" ;
+    ietf:title "Introduction" .
+ietf:rfc_7009 ietf:hasSection ietf:sec_7009_1_1 .
+ietf:sec_7009_1_1 a ietf:Section ;
+    ietf:sectionNumber "1.1" ;
+    ietf:title "Requirements Language" .
+ietf:rfc_7009 ietf:hasSection ietf:sec_7009_2 .
+ietf:sec_7009_2 a ietf:Section ;
+    ietf:sectionNumber "2" ;
+    ietf:title "Token Revocation" .
+ietf:rfc_7009 ietf:hasSection ietf:sec_7009_2_1 .
+ietf:sec_7009_2_1 a ietf:Section ;
+    ietf:sectionNumber "2.1" ;
+    ietf:title "Revocation Request" .
+ietf:rfc_7009 ietf:hasSection ietf:sec_7009_2_2 .
+ietf:sec_7009_2_2 a ietf:Section ;
+    ietf:sectionNumber "2.2" ;
+    ietf:title "Revocation Response" .
+ietf:rfc_7009 ietf:hasSection ietf:sec_7009_2_2_1 .
+ietf:sec_7009_2_2_1 a ietf:Section ;
+    ietf:sectionNumber "2.2.1" ;
+    ietf:title "Error Response" .
+ietf:rfc_7009 ietf:hasSection ietf:sec_7009_2_3 .
+ietf:sec_7009_2_3 a ietf:Section ;
+    ietf:sectionNumber "2.3" ;
+    ietf:title "Cross-Origin Support" .
+ietf:rfc_7009 ietf:hasSection ietf:sec_7009_3 .
+ietf:sec_7009_3 a ietf:Section ;
+    ietf:sectionNumber "3" ;
+    ietf:title "Implementation Note" .
+ietf:rfc_7009 ietf:hasSection ietf:sec_7009_4 .
+ietf:sec_7009_4 a ietf:Section ;
+    ietf:sectionNumber "4" ;
+    ietf:title "IANA Considerations" .
+ietf:rfc_7009 ietf:hasSection ietf:sec_7009_4_1 .
+ietf:sec_7009_4_1 a ietf:Section ;
+    ietf:sectionNumber "4.1" ;
+    ietf:title "OAuth Extensions Error Registration" .
+ietf:rfc_7009 ietf:hasSection ietf:sec_7009_4_1_1 .
+ietf:sec_7009_4_1_1 a ietf:Section ;
+    ietf:sectionNumber "4.1.1" ;
+    ietf:title "The \"unsupported_token_type\" Error Value" .
+ietf:rfc_7009 ietf:hasSection ietf:sec_7009_4_1_2 .
+ietf:sec_7009_4_1_2 a ietf:Section ;
+    ietf:sectionNumber "4.1.2" ;
+    ietf:title "OAuth Token Type Hints Registry" .
+ietf:rfc_7009 ietf:hasSection ietf:sec_7009_4_1_2_1 .
+ietf:sec_7009_4_1_2_1 a ietf:Section ;
+    ietf:sectionNumber "4.1.2.1" ;
+    ietf:title "Registration Template" .
+ietf:rfc_7009 ietf:hasSection ietf:sec_7009_4_1_2_2 .
+ietf:sec_7009_4_1_2_2 a ietf:Section ;
+    ietf:sectionNumber "4.1.2.2" ;
+    ietf:title "Initial Registry Contents" .
+ietf:rfc_7009 ietf:hasSection ietf:sec_7009_5 .
+ietf:sec_7009_5 a ietf:Section ;
+    ietf:sectionNumber "5" ;
+    ietf:title "Security Considerations" .
+ietf:rfc_7009 ietf:hasSection ietf:sec_7009_6 .
+ietf:sec_7009_6 a ietf:Section ;
+    ietf:sectionNumber "6" ;
+    ietf:title "Acknowledgements" .
+ietf:rfc_7009 ietf:hasSection ietf:sec_7009_7_1 .
+ietf:sec_7009_7_1 a ietf:Section ;
+    ietf:sectionNumber "7.1" ;
+    ietf:title "Normative References" .
+ietf:rfc_7009 ietf:hasSection ietf:sec_7009_7_2 .
+ietf:sec_7009_7_2 a ietf:Section ;
+    ietf:sectionNumber "7.2" ;
+    ietf:title "Informative References" .
+
+ietf:rfc_7519 a ietf:RFC ;
+    ietf:rfcNumber 7519 ;
+    ietf:title "JSON Web Token (JWT)" ;
+    ietf:pubYear 2015 ;
+    ietf:hasStatus "PROPOSED STANDARD" .
+
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_1 .
+ietf:sec_7519_1 a ietf:Section ;
+    ietf:sectionNumber "1" ;
+    ietf:title "Introduction" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_1_1 .
+ietf:sec_7519_1_1 a ietf:Section ;
+    ietf:sectionNumber "1.1" ;
+    ietf:title "Notational Conventions" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_2 .
+ietf:sec_7519_2 a ietf:Section ;
+    ietf:sectionNumber "2" ;
+    ietf:title "Terminology" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_3 .
+ietf:sec_7519_3 a ietf:Section ;
+    ietf:sectionNumber "3" ;
+    ietf:title "JSON Web Token (JWT) Overview" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_3_1 .
+ietf:sec_7519_3_1 a ietf:Section ;
+    ietf:sectionNumber "3.1" ;
+    ietf:title "Example JWT" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_4 .
+ietf:sec_7519_4 a ietf:Section ;
+    ietf:sectionNumber "4" ;
+    ietf:title "JWT Claims" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_4_1 .
+ietf:sec_7519_4_1 a ietf:Section ;
+    ietf:sectionNumber "4.1" ;
+    ietf:title "Registered Claim Names" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_4_1_1 .
+ietf:sec_7519_4_1_1 a ietf:Section ;
+    ietf:sectionNumber "4.1.1" ;
+    ietf:title "\"iss\" (Issuer) Claim" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_4_1_2 .
+ietf:sec_7519_4_1_2 a ietf:Section ;
+    ietf:sectionNumber "4.1.2" ;
+    ietf:title "\"sub\" (Subject) Claim" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_4_1_3 .
+ietf:sec_7519_4_1_3 a ietf:Section ;
+    ietf:sectionNumber "4.1.3" ;
+    ietf:title "\"aud\" (Audience) Claim" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_4_1_4 .
+ietf:sec_7519_4_1_4 a ietf:Section ;
+    ietf:sectionNumber "4.1.4" ;
+    ietf:title "\"exp\" (Expiration Time) Claim" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_4_1_5 .
+ietf:sec_7519_4_1_5 a ietf:Section ;
+    ietf:sectionNumber "4.1.5" ;
+    ietf:title "\"nbf\" (Not Before) Claim" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_4_1_6 .
+ietf:sec_7519_4_1_6 a ietf:Section ;
+    ietf:sectionNumber "4.1.6" ;
+    ietf:title "\"iat\" (Issued At) Claim" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_4_1_7 .
+ietf:sec_7519_4_1_7 a ietf:Section ;
+    ietf:sectionNumber "4.1.7" ;
+    ietf:title "\"jti\" (JWT ID) Claim" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_4_2 .
+ietf:sec_7519_4_2 a ietf:Section ;
+    ietf:sectionNumber "4.2" ;
+    ietf:title "Public Claim Names" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_4_3 .
+ietf:sec_7519_4_3 a ietf:Section ;
+    ietf:sectionNumber "4.3" ;
+    ietf:title "Private Claim Names" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_5 .
+ietf:sec_7519_5 a ietf:Section ;
+    ietf:sectionNumber "5" ;
+    ietf:title "JOSE Header" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_5_1 .
+ietf:sec_7519_5_1 a ietf:Section ;
+    ietf:sectionNumber "5.1" ;
+    ietf:title "\"typ\" (Type) Header Parameter" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_5_2 .
+ietf:sec_7519_5_2 a ietf:Section ;
+    ietf:sectionNumber "5.2" ;
+    ietf:title "\"cty\" (Content Type) Header Parameter" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_5_3 .
+ietf:sec_7519_5_3 a ietf:Section ;
+    ietf:sectionNumber "5.3" ;
+    ietf:title "Replicating Claims as Header Parameters" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_6 .
+ietf:sec_7519_6 a ietf:Section ;
+    ietf:sectionNumber "6" ;
+    ietf:title "Unsecured JWTs" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_6_1 .
+ietf:sec_7519_6_1 a ietf:Section ;
+    ietf:sectionNumber "6.1" ;
+    ietf:title "Example Unsecured JWT" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_7_1 .
+ietf:sec_7519_7_1 a ietf:Section ;
+    ietf:sectionNumber "7.1" ;
+    ietf:title "Creating a JWT" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_7_2 .
+ietf:sec_7519_7_2 a ietf:Section ;
+    ietf:sectionNumber "7.2" ;
+    ietf:title "Validating a JWT" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_7_3 .
+ietf:sec_7519_7_3 a ietf:Section ;
+    ietf:sectionNumber "7.3" ;
+    ietf:title "String Comparison Rules" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_8 .
+ietf:sec_7519_8 a ietf:Section ;
+    ietf:sectionNumber "8" ;
+    ietf:title "Implementation Requirements" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_9 .
+ietf:sec_7519_9 a ietf:Section ;
+    ietf:sectionNumber "9" ;
+    ietf:title "URI for Declaring that Content is a JWT" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_10_1 .
+ietf:sec_7519_10_1 a ietf:Section ;
+    ietf:sectionNumber "10.1" ;
+    ietf:title "JSON Web Token Claims Registry" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_10_1_1 .
+ietf:sec_7519_10_1_1 a ietf:Section ;
+    ietf:sectionNumber "10.1.1" ;
+    ietf:title "Registration Template" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_10_1_2 .
+ietf:sec_7519_10_1_2 a ietf:Section ;
+    ietf:sectionNumber "10.1.2" ;
+    ietf:title "Initial Registry Contents" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_10_2_1 .
+ietf:sec_7519_10_2_1 a ietf:Section ;
+    ietf:sectionNumber "10.2.1" ;
+    ietf:title "Registry Contents" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_10_3_1 .
+ietf:sec_7519_10_3_1 a ietf:Section ;
+    ietf:sectionNumber "10.3.1" ;
+    ietf:title "Registry Contents" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_10_4 .
+ietf:sec_7519_10_4 a ietf:Section ;
+    ietf:sectionNumber "10.4" ;
+    ietf:title "Header Parameter Names Registration" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_10_4_1 .
+ietf:sec_7519_10_4_1 a ietf:Section ;
+    ietf:sectionNumber "10.4.1" ;
+    ietf:title "Registry Contents" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_11 .
+ietf:sec_7519_11 a ietf:Section ;
+    ietf:sectionNumber "11" ;
+    ietf:title "Security Considerations" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_11_1 .
+ietf:sec_7519_11_1 a ietf:Section ;
+    ietf:sectionNumber "11.1" ;
+    ietf:title "Trust Decisions" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_11_2 .
+ietf:sec_7519_11_2 a ietf:Section ;
+    ietf:sectionNumber "11.2" ;
+    ietf:title "Signing and Encryption Order" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_12 .
+ietf:sec_7519_12 a ietf:Section ;
+    ietf:sectionNumber "12" ;
+    ietf:title "Privacy Considerations" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_13_1 .
+ietf:sec_7519_13_1 a ietf:Section ;
+    ietf:sectionNumber "13.1" ;
+    ietf:title "Normative References" .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_13_2 .
+ietf:sec_7519_13_2 a ietf:Section ;
+    ietf:sectionNumber "13.2" ;
+    ietf:title "Informative References" .
+
+ietf:rfc_7636 a ietf:RFC ;
+    ietf:rfcNumber 7636 ;
+    ietf:title "Proof Key for Code Exchange by OAuth Public Clients" ;
+    ietf:pubYear 2015 ;
+    ietf:hasStatus "PROPOSED STANDARD"
+    ; ietf:normativelyReferences ietf:rfc_6749 .
+
+ietf:rfc_7636 ietf:hasSection ietf:sec_7636_1 .
+ietf:sec_7636_1 a ietf:Section ;
+    ietf:sectionNumber "1" ;
+    ietf:title "Introduction" .
+ietf:rfc_7636 ietf:hasSection ietf:sec_7636_1_1 .
+ietf:sec_7636_1_1 a ietf:Section ;
+    ietf:sectionNumber "1.1" ;
+    ietf:title "Protocol Flow" .
+ietf:rfc_7636 ietf:hasSection ietf:sec_7636_2 .
+ietf:sec_7636_2 a ietf:Section ;
+    ietf:sectionNumber "2" ;
+    ietf:title "Notational Conventions" .
+ietf:rfc_7636 ietf:hasSection ietf:sec_7636_3 .
+ietf:sec_7636_3 a ietf:Section ;
+    ietf:sectionNumber "3" ;
+    ietf:title "Terminology" .
+ietf:rfc_7636 ietf:hasSection ietf:sec_7636_3_1 .
+ietf:sec_7636_3_1 a ietf:Section ;
+    ietf:sectionNumber "3.1" ;
+    ietf:title "Abbreviations" .
+ietf:rfc_7636 ietf:hasSection ietf:sec_7636_4_1 .
+ietf:sec_7636_4_1 a ietf:Section ;
+    ietf:sectionNumber "4.1" ;
+    ietf:title "Client Creates a Code Verifier" .
+ietf:rfc_7636 ietf:hasSection ietf:sec_7636_4_2 .
+ietf:sec_7636_4_2 a ietf:Section ;
+    ietf:sectionNumber "4.2" ;
+    ietf:title "Client Creates the Code Challenge" .
+ietf:rfc_7636 ietf:hasSection ietf:sec_7636_4_3 .
+ietf:sec_7636_4_3 a ietf:Section ;
+    ietf:sectionNumber "4.3" ;
+    ietf:title "Client Sends the Code Challenge with the Authorization Request" .
+ietf:rfc_7636 ietf:hasSection ietf:sec_7636_4_4 .
+ietf:sec_7636_4_4 a ietf:Section ;
+    ietf:sectionNumber "4.4" ;
+    ietf:title "Server Returns the Code" .
+ietf:rfc_7636 ietf:hasSection ietf:sec_7636_4_4_1 .
+ietf:sec_7636_4_4_1 a ietf:Section ;
+    ietf:sectionNumber "4.4.1" ;
+    ietf:title "Error Response" .
+ietf:rfc_7636 ietf:hasSection ietf:sec_7636_4_5 .
+ietf:sec_7636_4_5 a ietf:Section ;
+    ietf:sectionNumber "4.5" ;
+    ietf:title "Client Sends the Authorization Code and the Code Verifier to the Token Endpoint" .
+ietf:rfc_7636 ietf:hasSection ietf:sec_7636_4_6 .
+ietf:sec_7636_4_6 a ietf:Section ;
+    ietf:sectionNumber "4.6" ;
+    ietf:title "Server Verifies code_verifier before Returning the Tokens" .
+ietf:rfc_7636 ietf:hasSection ietf:sec_7636_5 .
+ietf:sec_7636_5 a ietf:Section ;
+    ietf:sectionNumber "5" ;
+    ietf:title "Compatibility" .
+ietf:rfc_7636 ietf:hasSection ietf:sec_7636_6 .
+ietf:sec_7636_6 a ietf:Section ;
+    ietf:sectionNumber "6" ;
+    ietf:title "IANA Considerations" .
+ietf:rfc_7636 ietf:hasSection ietf:sec_7636_6_1 .
+ietf:sec_7636_6_1 a ietf:Section ;
+    ietf:sectionNumber "6.1" ;
+    ietf:title "OAuth Parameters Registry" .
+ietf:rfc_7636 ietf:hasSection ietf:sec_7636_6_2 .
+ietf:sec_7636_6_2 a ietf:Section ;
+    ietf:sectionNumber "6.2" ;
+    ietf:title "PKCE Code Challenge Method Registry" .
+ietf:rfc_7636 ietf:hasSection ietf:sec_7636_6_2_1 .
+ietf:sec_7636_6_2_1 a ietf:Section ;
+    ietf:sectionNumber "6.2.1" ;
+    ietf:title "Registration Template" .
+ietf:rfc_7636 ietf:hasSection ietf:sec_7636_6_2_2 .
+ietf:sec_7636_6_2_2 a ietf:Section ;
+    ietf:sectionNumber "6.2.2" ;
+    ietf:title "Initial Registry Contents" .
+ietf:rfc_7636 ietf:hasSection ietf:sec_7636_7_1 .
+ietf:sec_7636_7_1 a ietf:Section ;
+    ietf:sectionNumber "7.1" ;
+    ietf:title "Entropy of the code_verifier" .
+ietf:rfc_7636 ietf:hasSection ietf:sec_7636_7_2 .
+ietf:sec_7636_7_2 a ietf:Section ;
+    ietf:sectionNumber "7.2" ;
+    ietf:title "Protection against Eavesdroppers" .
+ietf:rfc_7636 ietf:hasSection ietf:sec_7636_7_3 .
+ietf:sec_7636_7_3 a ietf:Section ;
+    ietf:sectionNumber "7.3" ;
+    ietf:title "Salting the code_challenge" .
+ietf:rfc_7636 ietf:hasSection ietf:sec_7636_7_4 .
+ietf:sec_7636_7_4 a ietf:Section ;
+    ietf:sectionNumber "7.4" ;
+    ietf:title "OAuth Security Considerations" .
+ietf:rfc_7636 ietf:hasSection ietf:sec_7636_7_5 .
+ietf:sec_7636_7_5 a ietf:Section ;
+    ietf:sectionNumber "7.5" ;
+    ietf:title "TLS Security Considerations" .
+ietf:rfc_7636 ietf:hasSection ietf:sec_7636_8_1 .
+ietf:sec_7636_8_1 a ietf:Section ;
+    ietf:sectionNumber "8.1" ;
+    ietf:title "Normative References" .
+ietf:rfc_7636 ietf:hasSection ietf:sec_7636_8_2 .
+ietf:sec_7636_8_2 a ietf:Section ;
+    ietf:sectionNumber "8.2" ;
+    ietf:title "Informative References" .
+
+ietf:rfc_8252 a ietf:RFC ;
+    ietf:rfcNumber 8252 ;
+    ietf:title "OAuth 2.0 for Native Apps" ;
+    ietf:pubYear 2017 ;
+    ietf:hasStatus "BEST CURRENT PRACTICE"
+    ; ietf:updates ietf:rfc_6749
+    ; ietf:normativelyReferences ietf:rfc_6749
+    ; ietf:normativelyReferences ietf:rfc_7636 .
+
+ietf:rfc_8252 ietf:hasSection ietf:sec_8252_1 .
+ietf:sec_8252_1 a ietf:Section ;
+    ietf:sectionNumber "1" ;
+    ietf:title "Introduction" .
+ietf:rfc_8252 ietf:hasSection ietf:sec_8252_2 .
+ietf:sec_8252_2 a ietf:Section ;
+    ietf:sectionNumber "2" ;
+    ietf:title "Notational Conventions" .
+ietf:rfc_8252 ietf:hasSection ietf:sec_8252_3 .
+ietf:sec_8252_3 a ietf:Section ;
+    ietf:sectionNumber "3" ;
+    ietf:title "Terminology" .
+ietf:rfc_8252 ietf:hasSection ietf:sec_8252_4 .
+ietf:sec_8252_4 a ietf:Section ;
+    ietf:sectionNumber "4" ;
+    ietf:title "Overview" .
+ietf:rfc_8252 ietf:hasSection ietf:sec_8252_4_1 .
+ietf:sec_8252_4_1 a ietf:Section ;
+    ietf:sectionNumber "4.1" ;
+    ietf:title "Authorization Flow for Native Apps Using the Browser" .
+ietf:rfc_8252 ietf:hasSection ietf:sec_8252_5 .
+ietf:sec_8252_5 a ietf:Section ;
+    ietf:sectionNumber "5" ;
+    ietf:title "Using Inter-App URI Communication for OAuth" .
+ietf:rfc_8252 ietf:hasSection ietf:sec_8252_6 .
+ietf:sec_8252_6 a ietf:Section ;
+    ietf:sectionNumber "6" ;
+    ietf:title "Initiating the Authorization Request from a Native App" .
+ietf:rfc_8252 ietf:hasSection ietf:sec_8252_7 .
+ietf:sec_8252_7 a ietf:Section ;
+    ietf:sectionNumber "7" ;
+    ietf:title "Receiving the Authorization Response in a Native App" .
+ietf:rfc_8252 ietf:hasSection ietf:sec_8252_7_1 .
+ietf:sec_8252_7_1 a ietf:Section ;
+    ietf:sectionNumber "7.1" ;
+    ietf:title "Private-Use URI Scheme Redirection" .
+ietf:rfc_8252 ietf:hasSection ietf:sec_8252_7_2 .
+ietf:sec_8252_7_2 a ietf:Section ;
+    ietf:sectionNumber "7.2" ;
+    ietf:title "Claimed \"https\" Scheme URI Redirection" .
+ietf:rfc_8252 ietf:hasSection ietf:sec_8252_7_3 .
+ietf:sec_8252_7_3 a ietf:Section ;
+    ietf:sectionNumber "7.3" ;
+    ietf:title "Loopback Interface Redirection" .
+ietf:rfc_8252 ietf:hasSection ietf:sec_8252_8_1 .
+ietf:sec_8252_8_1 a ietf:Section ;
+    ietf:sectionNumber "8.1" ;
+    ietf:title "Protecting the Authorization Code" .
+ietf:rfc_8252 ietf:hasSection ietf:sec_8252_8_2 .
+ietf:sec_8252_8_2 a ietf:Section ;
+    ietf:sectionNumber "8.2" ;
+    ietf:title "OAuth Implicit Grant Authorization Flow" .
+ietf:rfc_8252 ietf:hasSection ietf:sec_8252_8_3 .
+ietf:sec_8252_8_3 a ietf:Section ;
+    ietf:sectionNumber "8.3" ;
+    ietf:title "Loopback Redirect Considerations" .
+ietf:rfc_8252 ietf:hasSection ietf:sec_8252_8_4 .
+ietf:sec_8252_8_4 a ietf:Section ;
+    ietf:sectionNumber "8.4" ;
+    ietf:title "Registration of Native App Clients" .
+ietf:rfc_8252 ietf:hasSection ietf:sec_8252_8_5 .
+ietf:sec_8252_8_5 a ietf:Section ;
+    ietf:sectionNumber "8.5" ;
+    ietf:title "Client Authentication" .
+ietf:rfc_8252 ietf:hasSection ietf:sec_8252_8_6 .
+ietf:sec_8252_8_6 a ietf:Section ;
+    ietf:sectionNumber "8.6" ;
+    ietf:title "Client Impersonation" .
+ietf:rfc_8252 ietf:hasSection ietf:sec_8252_8_7 .
+ietf:sec_8252_8_7 a ietf:Section ;
+    ietf:sectionNumber "8.7" ;
+    ietf:title "Fake External User-Agents" .
+ietf:rfc_8252 ietf:hasSection ietf:sec_8252_8_8 .
+ietf:sec_8252_8_8 a ietf:Section ;
+    ietf:sectionNumber "8.8" ;
+    ietf:title "Malicious External User-Agents" .
+ietf:rfc_8252 ietf:hasSection ietf:sec_8252_8_9 .
+ietf:sec_8252_8_9 a ietf:Section ;
+    ietf:sectionNumber "8.9" ;
+    ietf:title "Cross-App Request Forgery Protections" .
+ietf:rfc_8252 ietf:hasSection ietf:sec_8252_8_10 .
+ietf:sec_8252_8_10 a ietf:Section ;
+    ietf:sectionNumber "8.10" ;
+    ietf:title "Authorization Server Mix-Up Mitigation" .
+ietf:rfc_8252 ietf:hasSection ietf:sec_8252_8_11 .
+ietf:sec_8252_8_11 a ietf:Section ;
+    ietf:sectionNumber "8.11" ;
+    ietf:title "Non-Browser External User-Agents" .
+ietf:rfc_8252 ietf:hasSection ietf:sec_8252_8_12 .
+ietf:sec_8252_8_12 a ietf:Section ;
+    ietf:sectionNumber "8.12" ;
+    ietf:title "Embedded User-Agents" .
+ietf:rfc_8252 ietf:hasSection ietf:sec_8252_9 .
+ietf:sec_8252_9 a ietf:Section ;
+    ietf:sectionNumber "9" ;
+    ietf:title "IANA Considerations" .
+ietf:rfc_8252 ietf:hasSection ietf:sec_8252_10_1 .
+ietf:sec_8252_10_1 a ietf:Section ;
+    ietf:sectionNumber "10.1" ;
+    ietf:title "Normative References" .
+ietf:rfc_8252 ietf:hasSection ietf:sec_8252_10_2 .
+ietf:sec_8252_10_2 a ietf:Section ;
+    ietf:sectionNumber "10.2" ;
+    ietf:title "Informative References" .
+
+ietf:rfc_8414 a ietf:RFC ;
+    ietf:rfcNumber 8414 ;
+    ietf:title "OAuth 2.0 Authorization Server Metadata" ;
+    ietf:pubYear 2018 ;
+    ietf:hasStatus "PROPOSED STANDARD"
+    ; ietf:normativelyReferences ietf:rfc_6749
+    ; ietf:normativelyReferences ietf:rfc_7009
+    ; ietf:normativelyReferences ietf:rfc_7636 .
+
+ietf:rfc_8414 ietf:hasSection ietf:sec_8414_1 .
+ietf:sec_8414_1 a ietf:Section ;
+    ietf:sectionNumber "1" ;
+    ietf:title "Introduction" .
+ietf:rfc_8414 ietf:hasSection ietf:sec_8414_1_1 .
+ietf:sec_8414_1_1 a ietf:Section ;
+    ietf:sectionNumber "1.1" ;
+    ietf:title "Requirements Notation and Conventions" .
+ietf:rfc_8414 ietf:hasSection ietf:sec_8414_1_2 .
+ietf:sec_8414_1_2 a ietf:Section ;
+    ietf:sectionNumber "1.2" ;
+    ietf:title "Terminology" .
+ietf:rfc_8414 ietf:hasSection ietf:sec_8414_2 .
+ietf:sec_8414_2 a ietf:Section ;
+    ietf:sectionNumber "2" ;
+    ietf:title "Authorization Server Metadata" .
+ietf:rfc_8414 ietf:hasSection ietf:sec_8414_2_1 .
+ietf:sec_8414_2_1 a ietf:Section ;
+    ietf:sectionNumber "2.1" ;
+    ietf:title "Signed Authorization Server Metadata" .
+ietf:rfc_8414 ietf:hasSection ietf:sec_8414_3 .
+ietf:sec_8414_3 a ietf:Section ;
+    ietf:sectionNumber "3" ;
+    ietf:title "Obtaining Authorization Server Metadata" .
+ietf:rfc_8414 ietf:hasSection ietf:sec_8414_3_1 .
+ietf:sec_8414_3_1 a ietf:Section ;
+    ietf:sectionNumber "3.1" ;
+    ietf:title "Authorization Server Metadata Request" .
+ietf:rfc_8414 ietf:hasSection ietf:sec_8414_3_2 .
+ietf:sec_8414_3_2 a ietf:Section ;
+    ietf:sectionNumber "3.2" ;
+    ietf:title "Authorization Server Metadata Response" .
+ietf:rfc_8414 ietf:hasSection ietf:sec_8414_3_3 .
+ietf:sec_8414_3_3 a ietf:Section ;
+    ietf:sectionNumber "3.3" ;
+    ietf:title "Authorization Server Metadata Validation" .
+ietf:rfc_8414 ietf:hasSection ietf:sec_8414_4 .
+ietf:sec_8414_4 a ietf:Section ;
+    ietf:sectionNumber "4" ;
+    ietf:title "String Operations" .
+ietf:rfc_8414 ietf:hasSection ietf:sec_8414_5 .
+ietf:sec_8414_5 a ietf:Section ;
+    ietf:sectionNumber "5" ;
+    ietf:title "Compatibility Notes" .
+ietf:rfc_8414 ietf:hasSection ietf:sec_8414_6_1 .
+ietf:sec_8414_6_1 a ietf:Section ;
+    ietf:sectionNumber "6.1" ;
+    ietf:title "TLS Requirements" .
+ietf:rfc_8414 ietf:hasSection ietf:sec_8414_6_2 .
+ietf:sec_8414_6_2 a ietf:Section ;
+    ietf:sectionNumber "6.2" ;
+    ietf:title "Impersonation Attacks" .
+ietf:rfc_8414 ietf:hasSection ietf:sec_8414_6_3 .
+ietf:sec_8414_6_3 a ietf:Section ;
+    ietf:sectionNumber "6.3" ;
+    ietf:title "Publishing Metadata in a Standard Format" .
+ietf:rfc_8414 ietf:hasSection ietf:sec_8414_6_4 .
+ietf:sec_8414_6_4 a ietf:Section ;
+    ietf:sectionNumber "6.4" ;
+    ietf:title "Protected Resources" .
+ietf:rfc_8414 ietf:hasSection ietf:sec_8414_7 .
+ietf:sec_8414_7 a ietf:Section ;
+    ietf:sectionNumber "7" ;
+    ietf:title "IANA Considerations" .
+ietf:rfc_8414 ietf:hasSection ietf:sec_8414_7_1 .
+ietf:sec_8414_7_1 a ietf:Section ;
+    ietf:sectionNumber "7.1" ;
+    ietf:title "OAuth Authorization Server Metadata Registry" .
+ietf:rfc_8414 ietf:hasSection ietf:sec_8414_7_1_1 .
+ietf:sec_8414_7_1_1 a ietf:Section ;
+    ietf:sectionNumber "7.1.1" ;
+    ietf:title "Registration Template" .
+ietf:rfc_8414 ietf:hasSection ietf:sec_8414_7_1_2 .
+ietf:sec_8414_7_1_2 a ietf:Section ;
+    ietf:sectionNumber "7.1.2" ;
+    ietf:title "Initial Registry Contents" .
+ietf:rfc_8414 ietf:hasSection ietf:sec_8414_7_2 .
+ietf:sec_8414_7_2 a ietf:Section ;
+    ietf:sectionNumber "7.2" ;
+    ietf:title "Updated Registration Instructions" .
+ietf:rfc_8414 ietf:hasSection ietf:sec_8414_7_3 .
+ietf:sec_8414_7_3 a ietf:Section ;
+    ietf:sectionNumber "7.3" ;
+    ietf:title "Well-Known URI Registry" .
+ietf:rfc_8414 ietf:hasSection ietf:sec_8414_7_3_1 .
+ietf:sec_8414_7_3_1 a ietf:Section ;
+    ietf:sectionNumber "7.3.1" ;
+    ietf:title "Registry Contents" .
+ietf:rfc_8414 ietf:hasSection ietf:sec_8414_8_1 .
+ietf:sec_8414_8_1 a ietf:Section ;
+    ietf:sectionNumber "8.1" ;
+    ietf:title "Normative References" .
+ietf:rfc_8414 ietf:hasSection ietf:sec_8414_8_2 .
+ietf:sec_8414_8_2 a ietf:Section ;
+    ietf:sectionNumber "8.2" ;
+    ietf:title "Informative References" .
+
+ietf:rfc_8628 a ietf:RFC ;
+    ietf:rfcNumber 8628 ;
+    ietf:title "OAuth 2.0 Device Authorization Grant" ;
+    ietf:pubYear 2019 ;
+    ietf:hasStatus "PROPOSED STANDARD"
+    ; ietf:normativelyReferences ietf:rfc_6749
+    ; ietf:normativelyReferences ietf:rfc_6819
+    ; ietf:normativelyReferences ietf:rfc_8252
+    ; ietf:normativelyReferences ietf:rfc_8414 .
+
+ietf:rfc_8628 ietf:hasSection ietf:sec_8628_1 .
+ietf:sec_8628_1 a ietf:Section ;
+    ietf:sectionNumber "1" ;
+    ietf:title "Introduction" .
+ietf:rfc_8628 ietf:hasSection ietf:sec_8628_2 .
+ietf:sec_8628_2 a ietf:Section ;
+    ietf:sectionNumber "2" ;
+    ietf:title "Terminology" .
+ietf:rfc_8628 ietf:hasSection ietf:sec_8628_3_1 .
+ietf:sec_8628_3_1 a ietf:Section ;
+    ietf:sectionNumber "3.1" ;
+    ietf:title "Device Authorization Request" .
+ietf:rfc_8628 ietf:hasSection ietf:sec_8628_3_2 .
+ietf:sec_8628_3_2 a ietf:Section ;
+    ietf:sectionNumber "3.2" ;
+    ietf:title "Device Authorization Response" .
+ietf:rfc_8628 ietf:hasSection ietf:sec_8628_3_3 .
+ietf:sec_8628_3_3 a ietf:Section ;
+    ietf:sectionNumber "3.3" ;
+    ietf:title "User Interaction" .
+ietf:rfc_8628 ietf:hasSection ietf:sec_8628_3_3_1 .
+ietf:sec_8628_3_3_1 a ietf:Section ;
+    ietf:sectionNumber "3.3.1" ;
+    ietf:title "Non-Textual Verification URI Optimization" .
+ietf:rfc_8628 ietf:hasSection ietf:sec_8628_3_4 .
+ietf:sec_8628_3_4 a ietf:Section ;
+    ietf:sectionNumber "3.4" ;
+    ietf:title "Device Access Token Request" .
+ietf:rfc_8628 ietf:hasSection ietf:sec_8628_3_5 .
+ietf:sec_8628_3_5 a ietf:Section ;
+    ietf:sectionNumber "3.5" ;
+    ietf:title "Device Access Token Response" .
+ietf:rfc_8628 ietf:hasSection ietf:sec_8628_4 .
+ietf:sec_8628_4 a ietf:Section ;
+    ietf:sectionNumber "4" ;
+    ietf:title "Discovery Metadata" .
+ietf:rfc_8628 ietf:hasSection ietf:sec_8628_5_1 .
+ietf:sec_8628_5_1 a ietf:Section ;
+    ietf:sectionNumber "5.1" ;
+    ietf:title "User Code Brute Forcing" .
+ietf:rfc_8628 ietf:hasSection ietf:sec_8628_5_2 .
+ietf:sec_8628_5_2 a ietf:Section ;
+    ietf:sectionNumber "5.2" ;
+    ietf:title "Device Code Brute Forcing" .
+ietf:rfc_8628 ietf:hasSection ietf:sec_8628_5_3 .
+ietf:sec_8628_5_3 a ietf:Section ;
+    ietf:sectionNumber "5.3" ;
+    ietf:title "Device Trustworthiness" .
+ietf:rfc_8628 ietf:hasSection ietf:sec_8628_5_4 .
+ietf:sec_8628_5_4 a ietf:Section ;
+    ietf:sectionNumber "5.4" ;
+    ietf:title "Remote Phishing" .
+ietf:rfc_8628 ietf:hasSection ietf:sec_8628_5_5 .
+ietf:sec_8628_5_5 a ietf:Section ;
+    ietf:sectionNumber "5.5" ;
+    ietf:title "Session Spying" .
+ietf:rfc_8628 ietf:hasSection ietf:sec_8628_5_6 .
+ietf:sec_8628_5_6 a ietf:Section ;
+    ietf:sectionNumber "5.6" ;
+    ietf:title "Non-Confidential Clients" .
+ietf:rfc_8628 ietf:hasSection ietf:sec_8628_5_7 .
+ietf:sec_8628_5_7 a ietf:Section ;
+    ietf:sectionNumber "5.7" ;
+    ietf:title "Non-Visual Code Transmission" .
+ietf:rfc_8628 ietf:hasSection ietf:sec_8628_6 .
+ietf:sec_8628_6 a ietf:Section ;
+    ietf:sectionNumber "6" ;
+    ietf:title "Usability Considerations" .
+ietf:rfc_8628 ietf:hasSection ietf:sec_8628_6_1 .
+ietf:sec_8628_6_1 a ietf:Section ;
+    ietf:sectionNumber "6.1" ;
+    ietf:title "User Code Recommendations" .
+ietf:rfc_8628 ietf:hasSection ietf:sec_8628_6_2 .
+ietf:sec_8628_6_2 a ietf:Section ;
+    ietf:sectionNumber "6.2" ;
+    ietf:title "Non-Browser User Interaction" .
+ietf:rfc_8628 ietf:hasSection ietf:sec_8628_7_1 .
+ietf:sec_8628_7_1 a ietf:Section ;
+    ietf:sectionNumber "7.1" ;
+    ietf:title "OAuth Parameter Registration" .
+ietf:rfc_8628 ietf:hasSection ietf:sec_8628_7_2 .
+ietf:sec_8628_7_2 a ietf:Section ;
+    ietf:sectionNumber "7.2" ;
+    ietf:title "OAuth URI Registration" .
+ietf:rfc_8628 ietf:hasSection ietf:sec_8628_7_3 .
+ietf:sec_8628_7_3 a ietf:Section ;
+    ietf:sectionNumber "7.3" ;
+    ietf:title "OAuth Extensions Error Registration" .
+ietf:rfc_8628 ietf:hasSection ietf:sec_8628_7_4 .
+ietf:sec_8628_7_4 a ietf:Section ;
+    ietf:sectionNumber "7.4" ;
+    ietf:title "OAuth Authorization Server Metadata" .
+ietf:rfc_8628 ietf:hasSection ietf:sec_8628_8 .
+ietf:sec_8628_8 a ietf:Section ;
+    ietf:sectionNumber "8" ;
+    ietf:title "Normative References" .
+
+ietf:rfc_8707 a ietf:RFC ;
+    ietf:rfcNumber 8707 ;
+    ietf:title "Resource Indicators for OAuth 2.0" ;
+    ietf:pubYear 2020 ;
+    ietf:hasStatus "PROPOSED STANDARD"
+    ; ietf:normativelyReferences ietf:rfc_6749 .
+
+ietf:rfc_8707 ietf:hasSection ietf:sec_8707_1 .
+ietf:sec_8707_1 a ietf:Section ;
+    ietf:sectionNumber "1" ;
+    ietf:title "Introduction" .
+ietf:rfc_8707 ietf:hasSection ietf:sec_8707_1_1 .
+ietf:sec_8707_1_1 a ietf:Section ;
+    ietf:sectionNumber "1.1" ;
+    ietf:title "Requirements Notation and Conventions" .
+ietf:rfc_8707 ietf:hasSection ietf:sec_8707_1_2 .
+ietf:sec_8707_1_2 a ietf:Section ;
+    ietf:sectionNumber "1.2" ;
+    ietf:title "Terminology" .
+ietf:rfc_8707 ietf:hasSection ietf:sec_8707_2 .
+ietf:sec_8707_2 a ietf:Section ;
+    ietf:sectionNumber "2" ;
+    ietf:title "Resource Parameter" .
+ietf:rfc_8707 ietf:hasSection ietf:sec_8707_2_1 .
+ietf:sec_8707_2_1 a ietf:Section ;
+    ietf:sectionNumber "2.1" ;
+    ietf:title "Authorization Request" .
+ietf:rfc_8707 ietf:hasSection ietf:sec_8707_2_2 .
+ietf:sec_8707_2_2 a ietf:Section ;
+    ietf:sectionNumber "2.2" ;
+    ietf:title "Access Token Request" .
+ietf:rfc_8707 ietf:hasSection ietf:sec_8707_3 .
+ietf:sec_8707_3 a ietf:Section ;
+    ietf:sectionNumber "3" ;
+    ietf:title "Security Considerations" .
+ietf:rfc_8707 ietf:hasSection ietf:sec_8707_4 .
+ietf:sec_8707_4 a ietf:Section ;
+    ietf:sectionNumber "4" ;
+    ietf:title "Privacy Considerations" .
+ietf:rfc_8707 ietf:hasSection ietf:sec_8707_5_1 .
+ietf:sec_8707_5_1 a ietf:Section ;
+    ietf:sectionNumber "5.1" ;
+    ietf:title "OAuth Parameters Registration" .
+ietf:rfc_8707 ietf:hasSection ietf:sec_8707_5_2 .
+ietf:sec_8707_5_2 a ietf:Section ;
+    ietf:sectionNumber "5.2" ;
+    ietf:title "OAuth Extensions Error Registration" .
+ietf:rfc_8707 ietf:hasSection ietf:sec_8707_6_1 .
+ietf:sec_8707_6_1 a ietf:Section ;
+    ietf:sectionNumber "6.1" ;
+    ietf:title "Normative References" .
+ietf:rfc_8707 ietf:hasSection ietf:sec_8707_6_2 .
+ietf:sec_8707_6_2 a ietf:Section ;
+    ietf:sectionNumber "6.2" ;
+    ietf:title "Informative References" .
+
+ietf:rfc_9101 a ietf:RFC ;
+    ietf:rfcNumber 9101 ;
+    ietf:title "The OAuth 2.0 Authorization Framework: JWT-Secured Authorization Request (JAR)" ;
+    ietf:pubYear 2021 ;
+    ietf:hasStatus "PROPOSED STANDARD"
+    ; ietf:normativelyReferences ietf:rfc_6749
+    ; ietf:normativelyReferences ietf:rfc_6750
+    ; ietf:normativelyReferences ietf:rfc_7519
+    ; ietf:normativelyReferences ietf:rfc_8414 .
+
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_1 .
+ietf:sec_9101_1 a ietf:Section ;
+    ietf:sectionNumber "1" ;
+    ietf:title "Introduction" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_1_1 .
+ietf:sec_9101_1_1 a ietf:Section ;
+    ietf:sectionNumber "1.1" ;
+    ietf:title "Requirements Language" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_2 .
+ietf:sec_9101_2 a ietf:Section ;
+    ietf:sectionNumber "2" ;
+    ietf:title "Terminology" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_2_1 .
+ietf:sec_9101_2_1 a ietf:Section ;
+    ietf:sectionNumber "2.1" ;
+    ietf:title "Request Object" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_2_2 .
+ietf:sec_9101_2_2 a ietf:Section ;
+    ietf:sectionNumber "2.2" ;
+    ietf:title "Request Object URI" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_3 .
+ietf:sec_9101_3 a ietf:Section ;
+    ietf:sectionNumber "3" ;
+    ietf:title "Symbols and Abbreviated Terms" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_4 .
+ietf:sec_9101_4 a ietf:Section ;
+    ietf:sectionNumber "4" ;
+    ietf:title "Request Object" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_5 .
+ietf:sec_9101_5 a ietf:Section ;
+    ietf:sectionNumber "5" ;
+    ietf:title "Authorization Request" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_5_1 .
+ietf:sec_9101_5_1 a ietf:Section ;
+    ietf:sectionNumber "5.1" ;
+    ietf:title "Passing a Request Object by Value" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_5_2 .
+ietf:sec_9101_5_2 a ietf:Section ;
+    ietf:sectionNumber "5.2" ;
+    ietf:title "Passing a Request Object by Reference" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_5_2_1 .
+ietf:sec_9101_5_2_1 a ietf:Section ;
+    ietf:sectionNumber "5.2.1" ;
+    ietf:title "URI Referencing the Request Object" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_5_2_2 .
+ietf:sec_9101_5_2_2 a ietf:Section ;
+    ietf:sectionNumber "5.2.2" ;
+    ietf:title "Request Using the \"request_uri\" Request Parameter" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_5_2_3 .
+ietf:sec_9101_5_2_3 a ietf:Section ;
+    ietf:sectionNumber "5.2.3" ;
+    ietf:title "Authorization Server Fetches Request Object" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_6_1 .
+ietf:sec_9101_6_1 a ietf:Section ;
+    ietf:sectionNumber "6.1" ;
+    ietf:title "JWE Encrypted Request Object" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_6_2 .
+ietf:sec_9101_6_2 a ietf:Section ;
+    ietf:sectionNumber "6.2" ;
+    ietf:title "JWS-Signed Request Object" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_6_3 .
+ietf:sec_9101_6_3 a ietf:Section ;
+    ietf:sectionNumber "6.3" ;
+    ietf:title "Request Parameter Assembly and Validation" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_7 .
+ietf:sec_9101_7 a ietf:Section ;
+    ietf:sectionNumber "7" ;
+    ietf:title "Authorization Server Response" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_8 .
+ietf:sec_9101_8 a ietf:Section ;
+    ietf:sectionNumber "8" ;
+    ietf:title "TLS Requirements" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_9_1 .
+ietf:sec_9101_9_1 a ietf:Section ;
+    ietf:sectionNumber "9.1" ;
+    ietf:title "OAuth Parameters Registration" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_9_2 .
+ietf:sec_9101_9_2 a ietf:Section ;
+    ietf:sectionNumber "9.2" ;
+    ietf:title "OAuth Authorization Server Metadata Registry" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_9_3 .
+ietf:sec_9101_9_3 a ietf:Section ;
+    ietf:sectionNumber "9.3" ;
+    ietf:title "OAuth Dynamic Client Registration Metadata Registry" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_9_4_1 .
+ietf:sec_9101_9_4_1 a ietf:Section ;
+    ietf:sectionNumber "9.4.1" ;
+    ietf:title "Registry Contents" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_10 .
+ietf:sec_9101_10 a ietf:Section ;
+    ietf:sectionNumber "10" ;
+    ietf:title "Security Considerations" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_10_1 .
+ietf:sec_9101_10_1 a ietf:Section ;
+    ietf:sectionNumber "10.1" ;
+    ietf:title "Choice of Algorithms" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_10_2 .
+ietf:sec_9101_10_2 a ietf:Section ;
+    ietf:sectionNumber "10.2" ;
+    ietf:title "Request Source Authentication" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_10_3 .
+ietf:sec_9101_10_3 a ietf:Section ;
+    ietf:sectionNumber "10.3" ;
+    ietf:title "Explicit Endpoints" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_10_4 .
+ietf:sec_9101_10_4 a ietf:Section ;
+    ietf:sectionNumber "10.4" ;
+    ietf:title "Risks Associated with request_uri" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_10_4_1 .
+ietf:sec_9101_10_4_1 a ietf:Section ;
+    ietf:sectionNumber "10.4.1" ;
+    ietf:title "DDoS Attack on the Authorization Server" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_10_4_2 .
+ietf:sec_9101_10_4_2 a ietf:Section ;
+    ietf:sectionNumber "10.4.2" ;
+    ietf:title "Request URI Rewrite" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_10_5 .
+ietf:sec_9101_10_5 a ietf:Section ;
+    ietf:sectionNumber "10.5" ;
+    ietf:title "Downgrade Attack" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_10_6 .
+ietf:sec_9101_10_6 a ietf:Section ;
+    ietf:sectionNumber "10.6" ;
+    ietf:title "TLS Security Considerations" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_10_7 .
+ietf:sec_9101_10_7 a ietf:Section ;
+    ietf:sectionNumber "10.7" ;
+    ietf:title "Parameter Mismatches" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_10_8 .
+ietf:sec_9101_10_8 a ietf:Section ;
+    ietf:sectionNumber "10.8" ;
+    ietf:title "Cross-JWT Confusion" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_11 .
+ietf:sec_9101_11 a ietf:Section ;
+    ietf:sectionNumber "11" ;
+    ietf:title "Privacy Considerations" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_11_1 .
+ietf:sec_9101_11_1 a ietf:Section ;
+    ietf:sectionNumber "11.1" ;
+    ietf:title "Collection Limitation" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_11_2_1 .
+ietf:sec_9101_11_2_1 a ietf:Section ;
+    ietf:sectionNumber "11.2.1" ;
+    ietf:title "Request Disclosure" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_11_2_2 .
+ietf:sec_9101_11_2_2 a ietf:Section ;
+    ietf:sectionNumber "11.2.2" ;
+    ietf:title "Tracking Using Request Object URI" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_12_1 .
+ietf:sec_9101_12_1 a ietf:Section ;
+    ietf:sectionNumber "12.1" ;
+    ietf:title "Normative References" .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_12_2 .
+ietf:sec_9101_12_2 a ietf:Section ;
+    ietf:sectionNumber "12.2" ;
+    ietf:title "Informative References" .
+
+ietf:rfc_9700 a ietf:RFC ;
+    ietf:rfcNumber 9700 ;
+    ietf:title "Best Current Practice for OAuth 2.0 Security" ;
+    ietf:pubYear 2025 ;
+    ietf:hasStatus "BEST CURRENT PRACTICE"
+    ; ietf:updates ietf:rfc_6749
+    ; ietf:updates ietf:rfc_6750
+    ; ietf:updates ietf:rfc_6819
+    ; ietf:normativelyReferences ietf:rfc_6749
+    ; ietf:normativelyReferences ietf:rfc_6750
+    ; ietf:normativelyReferences ietf:rfc_6819
+    ; ietf:normativelyReferences ietf:rfc_8252
+    ; ietf:normativelyReferences ietf:rfc_8414 .
+
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_1 .
+ietf:sec_9700_1 a ietf:Section ;
+    ietf:sectionNumber "1" ;
+    ietf:title "Introduction" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_1_1 .
+ietf:sec_9700_1_1 a ietf:Section ;
+    ietf:sectionNumber "1.1" ;
+    ietf:title "Structure" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_1_2 .
+ietf:sec_9700_1_2 a ietf:Section ;
+    ietf:sectionNumber "1.2" ;
+    ietf:title "Conventions and Terminology" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_2 .
+ietf:sec_9700_2 a ietf:Section ;
+    ietf:sectionNumber "2" ;
+    ietf:title "Best Practices" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_2_1 .
+ietf:sec_9700_2_1 a ietf:Section ;
+    ietf:sectionNumber "2.1" ;
+    ietf:title "Protecting Redirect-Based Flows" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_2_1_1 .
+ietf:sec_9700_2_1_1 a ietf:Section ;
+    ietf:sectionNumber "2.1.1" ;
+    ietf:title "Authorization Code Grant" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_2_1_2 .
+ietf:sec_9700_2_1_2 a ietf:Section ;
+    ietf:sectionNumber "2.1.2" ;
+    ietf:title "Implicit Grant" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_2_2_1 .
+ietf:sec_9700_2_2_1 a ietf:Section ;
+    ietf:sectionNumber "2.2.1" ;
+    ietf:title "Access Tokens" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_2_2_2 .
+ietf:sec_9700_2_2_2 a ietf:Section ;
+    ietf:sectionNumber "2.2.2" ;
+    ietf:title "Refresh Tokens" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_2_3 .
+ietf:sec_9700_2_3 a ietf:Section ;
+    ietf:sectionNumber "2.3" ;
+    ietf:title "Access Token Privilege Restriction" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_2_4 .
+ietf:sec_9700_2_4 a ietf:Section ;
+    ietf:sectionNumber "2.4" ;
+    ietf:title "Resource Owner Password Credentials Grant" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_2_5 .
+ietf:sec_9700_2_5 a ietf:Section ;
+    ietf:sectionNumber "2.5" ;
+    ietf:title "Client Authentication" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_2_6 .
+ietf:sec_9700_2_6 a ietf:Section ;
+    ietf:sectionNumber "2.6" ;
+    ietf:title "Other Recommendations" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_3 .
+ietf:sec_9700_3 a ietf:Section ;
+    ietf:sectionNumber "3" ;
+    ietf:title "The Updated OAuth 2.0 Attacker Model" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4 .
+ietf:sec_9700_4 a ietf:Section ;
+    ietf:sectionNumber "4" ;
+    ietf:title "Attacks and Mitigations" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_1 .
+ietf:sec_9700_4_1 a ietf:Section ;
+    ietf:sectionNumber "4.1" ;
+    ietf:title "Insufficient Redirection URI Validation" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_1_1 .
+ietf:sec_9700_4_1_1 a ietf:Section ;
+    ietf:sectionNumber "4.1.1" ;
+    ietf:title "Redirect URI Validation Attacks on Authorization Code Grant" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_1_2 .
+ietf:sec_9700_4_1_2 a ietf:Section ;
+    ietf:sectionNumber "4.1.2" ;
+    ietf:title "Redirect URI Validation Attacks on Implicit Grant" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_1_3 .
+ietf:sec_9700_4_1_3 a ietf:Section ;
+    ietf:sectionNumber "4.1.3" ;
+    ietf:title "Countermeasures" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_2 .
+ietf:sec_9700_4_2 a ietf:Section ;
+    ietf:sectionNumber "4.2" ;
+    ietf:title "Credential Leakage via Referer Headers" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_2_1 .
+ietf:sec_9700_4_2_1 a ietf:Section ;
+    ietf:sectionNumber "4.2.1" ;
+    ietf:title "Leakage from the OAuth Client" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_2_2 .
+ietf:sec_9700_4_2_2 a ietf:Section ;
+    ietf:sectionNumber "4.2.2" ;
+    ietf:title "Leakage from the Authorization Server" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_2_3 .
+ietf:sec_9700_4_2_3 a ietf:Section ;
+    ietf:sectionNumber "4.2.3" ;
+    ietf:title "Consequences" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_2_4 .
+ietf:sec_9700_4_2_4 a ietf:Section ;
+    ietf:sectionNumber "4.2.4" ;
+    ietf:title "Countermeasures" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_3 .
+ietf:sec_9700_4_3 a ietf:Section ;
+    ietf:sectionNumber "4.3" ;
+    ietf:title "Credential Leakage via Browser History" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_3_1 .
+ietf:sec_9700_4_3_1 a ietf:Section ;
+    ietf:sectionNumber "4.3.1" ;
+    ietf:title "Authorization Code in Browser History" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_3_2 .
+ietf:sec_9700_4_3_2 a ietf:Section ;
+    ietf:sectionNumber "4.3.2" ;
+    ietf:title "Access Token in Browser History" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_4 .
+ietf:sec_9700_4_4 a ietf:Section ;
+    ietf:sectionNumber "4.4" ;
+    ietf:title "Mix-Up Attacks" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_4_1 .
+ietf:sec_9700_4_4_1 a ietf:Section ;
+    ietf:sectionNumber "4.4.1" ;
+    ietf:title "Attack Description" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_4_2 .
+ietf:sec_9700_4_4_2 a ietf:Section ;
+    ietf:sectionNumber "4.4.2" ;
+    ietf:title "Countermeasures" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_4_2_1 .
+ietf:sec_9700_4_4_2_1 a ietf:Section ;
+    ietf:sectionNumber "4.4.2.1" ;
+    ietf:title "Mix-Up Defense via Issuer Identification" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_4_2_2 .
+ietf:sec_9700_4_4_2_2 a ietf:Section ;
+    ietf:sectionNumber "4.4.2.2" ;
+    ietf:title "Mix-Up Defense via Distinct Redirect URIs" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_5 .
+ietf:sec_9700_4_5 a ietf:Section ;
+    ietf:sectionNumber "4.5" ;
+    ietf:title "Authorization Code Injection" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_5_1 .
+ietf:sec_9700_4_5_1 a ietf:Section ;
+    ietf:sectionNumber "4.5.1" ;
+    ietf:title "Attack Description" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_5_2 .
+ietf:sec_9700_4_5_2 a ietf:Section ;
+    ietf:sectionNumber "4.5.2" ;
+    ietf:title "Discussion" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_5_3 .
+ietf:sec_9700_4_5_3 a ietf:Section ;
+    ietf:sectionNumber "4.5.3" ;
+    ietf:title "Countermeasures" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_5_3_1 .
+ietf:sec_9700_4_5_3_1 a ietf:Section ;
+    ietf:sectionNumber "4.5.3.1" ;
+    ietf:title "PKCE" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_5_3_2 .
+ietf:sec_9700_4_5_3_2 a ietf:Section ;
+    ietf:sectionNumber "4.5.3.2" ;
+    ietf:title "Nonce" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_5_3_3 .
+ietf:sec_9700_4_5_3_3 a ietf:Section ;
+    ietf:sectionNumber "4.5.3.3" ;
+    ietf:title "Other Solutions" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_5_4 .
+ietf:sec_9700_4_5_4 a ietf:Section ;
+    ietf:sectionNumber "4.5.4" ;
+    ietf:title "Limitations" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_6 .
+ietf:sec_9700_4_6 a ietf:Section ;
+    ietf:sectionNumber "4.6" ;
+    ietf:title "Access Token Injection" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_6_1 .
+ietf:sec_9700_4_6_1 a ietf:Section ;
+    ietf:sectionNumber "4.6.1" ;
+    ietf:title "Countermeasures" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_7 .
+ietf:sec_9700_4_7 a ietf:Section ;
+    ietf:sectionNumber "4.7" ;
+    ietf:title "Cross-Site Request Forgery" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_7_1 .
+ietf:sec_9700_4_7_1 a ietf:Section ;
+    ietf:sectionNumber "4.7.1" ;
+    ietf:title "Countermeasures" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_8 .
+ietf:sec_9700_4_8 a ietf:Section ;
+    ietf:sectionNumber "4.8" ;
+    ietf:title "PKCE Downgrade Attack" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_8_1 .
+ietf:sec_9700_4_8_1 a ietf:Section ;
+    ietf:sectionNumber "4.8.1" ;
+    ietf:title "Attack Description" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_8_2 .
+ietf:sec_9700_4_8_2 a ietf:Section ;
+    ietf:sectionNumber "4.8.2" ;
+    ietf:title "Countermeasures" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_9 .
+ietf:sec_9700_4_9 a ietf:Section ;
+    ietf:sectionNumber "4.9" ;
+    ietf:title "Access Token Leakage at the Resource Server" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_9_1 .
+ietf:sec_9700_4_9_1 a ietf:Section ;
+    ietf:sectionNumber "4.9.1" ;
+    ietf:title "Access Token Phishing by Counterfeit Resource Server" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_9_2 .
+ietf:sec_9700_4_9_2 a ietf:Section ;
+    ietf:sectionNumber "4.9.2" ;
+    ietf:title "Compromised Resource Server" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_9_3 .
+ietf:sec_9700_4_9_3 a ietf:Section ;
+    ietf:sectionNumber "4.9.3" ;
+    ietf:title "Countermeasures" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_10 .
+ietf:sec_9700_4_10 a ietf:Section ;
+    ietf:sectionNumber "4.10" ;
+    ietf:title "Misuse of Stolen Access Tokens" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_10_1 .
+ietf:sec_9700_4_10_1 a ietf:Section ;
+    ietf:sectionNumber "4.10.1" ;
+    ietf:title "Sender-Constrained Access Tokens" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_10_2 .
+ietf:sec_9700_4_10_2 a ietf:Section ;
+    ietf:sectionNumber "4.10.2" ;
+    ietf:title "Audience-Restricted Access Tokens" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_10_3 .
+ietf:sec_9700_4_10_3 a ietf:Section ;
+    ietf:sectionNumber "4.10.3" ;
+    ietf:title "Discussion: Preventing Leakage via Metadata" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_11 .
+ietf:sec_9700_4_11 a ietf:Section ;
+    ietf:sectionNumber "4.11" ;
+    ietf:title "Open Redirection" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_11_1 .
+ietf:sec_9700_4_11_1 a ietf:Section ;
+    ietf:sectionNumber "4.11.1" ;
+    ietf:title "Client as Open Redirector" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_11_2 .
+ietf:sec_9700_4_11_2 a ietf:Section ;
+    ietf:sectionNumber "4.11.2" ;
+    ietf:title "Authorization Server as Open Redirector" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_12 .
+ietf:sec_9700_4_12 a ietf:Section ;
+    ietf:sectionNumber "4.12" ;
+    ietf:title "307 Redirect" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_13 .
+ietf:sec_9700_4_13 a ietf:Section ;
+    ietf:sectionNumber "4.13" ;
+    ietf:title "TLS Terminating Reverse Proxies" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_14 .
+ietf:sec_9700_4_14 a ietf:Section ;
+    ietf:sectionNumber "4.14" ;
+    ietf:title "Refresh Token Protection" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_14_1 .
+ietf:sec_9700_4_14_1 a ietf:Section ;
+    ietf:sectionNumber "4.14.1" ;
+    ietf:title "Discussion" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_14_2 .
+ietf:sec_9700_4_14_2 a ietf:Section ;
+    ietf:sectionNumber "4.14.2" ;
+    ietf:title "Recommendations" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_15 .
+ietf:sec_9700_4_15 a ietf:Section ;
+    ietf:sectionNumber "4.15" ;
+    ietf:title "Client Impersonating Resource Owner" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_15_1 .
+ietf:sec_9700_4_15_1 a ietf:Section ;
+    ietf:sectionNumber "4.15.1" ;
+    ietf:title "Countermeasures" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_16 .
+ietf:sec_9700_4_16 a ietf:Section ;
+    ietf:sectionNumber "4.16" ;
+    ietf:title "Clickjacking" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_17 .
+ietf:sec_9700_4_17 a ietf:Section ;
+    ietf:sectionNumber "4.17" ;
+    ietf:title "Attacks on In-Browser Communication Flows" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_17_1 .
+ietf:sec_9700_4_17_1 a ietf:Section ;
+    ietf:sectionNumber "4.17.1" ;
+    ietf:title "Examples" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_17_1_1 .
+ietf:sec_9700_4_17_1_1 a ietf:Section ;
+    ietf:sectionNumber "4.17.1.1" ;
+    ietf:title "Insufficient Limitation of Receiver Origins" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_17_1_2 .
+ietf:sec_9700_4_17_1_2 a ietf:Section ;
+    ietf:sectionNumber "4.17.1.2" ;
+    ietf:title "Insufficient URI Validation" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_17_1_3 .
+ietf:sec_9700_4_17_1_3 a ietf:Section ;
+    ietf:sectionNumber "4.17.1.3" ;
+    ietf:title "Injection after Insufficient Validation of Sender Origin" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_17_2 .
+ietf:sec_9700_4_17_2 a ietf:Section ;
+    ietf:sectionNumber "4.17.2" ;
+    ietf:title "Recommendations" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_5 .
+ietf:sec_9700_5 a ietf:Section ;
+    ietf:sectionNumber "5" ;
+    ietf:title "IANA Considerations" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_6 .
+ietf:sec_9700_6 a ietf:Section ;
+    ietf:sectionNumber "6" ;
+    ietf:title "Security Considerations" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_7_1 .
+ietf:sec_9700_7_1 a ietf:Section ;
+    ietf:sectionNumber "7.1" ;
+    ietf:title "Normative References" .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_7_2 .
+ietf:sec_9700_7_2 a ietf:Section ;
+    ietf:sectionNumber "7.2" ;
+    ietf:title "Informative References" .
+
+ietf:sec_6749_4_2 a ietf:Section ;
+    ietf:sectionNumber "4.2" ;
+    ietf:definesClause ietf:clause_6749_4_2_implicit .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_4_2 .
+ietf:clause_6749_4_2_implicit a ietf:NormativeClause ;
+    ietf:hasLevel ietf:MAY ;
+    ietf:appliesToRole ietf:BrowserApp ;
+    ietf:topic "implicit_grant" ;
+    ietf:clauseText "The implicit grant type is used to obtain access tokens (it does not support the issuance of refresh tokens) and is optimized for public clients known to operate a particular redirection URI." .
+
+ietf:sec_9700_2_1_2 a ietf:Section ;
+    ietf:sectionNumber "2.1.2" ;
+    ietf:definesClause ietf:clause_9700_2_1_2_implicit .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_2_1_2 .
+ietf:clause_9700_2_1_2_implicit a ietf:NormativeClause ;
+    ietf:hasLevel ietf:SHOULD_NOT ;
+    ietf:appliesToRole ietf:BrowserApp ;
+    ietf:topic "implicit_grant" ;
+    ietf:clauseText "In order to avoid these issues, clients SHOULD NOT use the implicit grant (response type token) or other response types issuing access tokens in the authorization response, unless access token injection in the authorization response is prevented and the aforementioned token leakage vectors are mitigated."
+    ; ietf:supersedesClause ietf:clause_6749_4_2_implicit .
+
+ietf:sec_8252_8_2 a ietf:Section ;
+    ietf:sectionNumber "8.2" ;
+    ietf:definesClause ietf:clause_8252_8_2_implicit .
+ietf:rfc_8252 ietf:hasSection ietf:sec_8252_8_2 .
+ietf:clause_8252_8_2_implicit a ietf:NormativeClause ;
+    ietf:hasLevel ietf:NOT_RECOMMENDED ;
+    ietf:appliesToRole ietf:NativeApp ;
+    ietf:topic "implicit_grant" ;
+    ietf:clauseText "The OAuth 2.0 implicit grant authorization flow (defined in Section 4.2 of OAuth 2.0 [RFC6749]) is NOT RECOMMENDED for native apps as the implicit flow cannot be protected by PKCE [RFC7636]."
+    ; ietf:supersedesClause ietf:clause_6749_4_2_implicit .
+
+ietf:sec_6749_4_3 a ietf:Section ;
+    ietf:sectionNumber "4.3" ;
+    ietf:definesClause ietf:clause_6749_4_3_ropc .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_4_3 .
+ietf:clause_6749_4_3_ropc a ietf:NormativeClause ;
+    ietf:hasLevel ietf:SHOULD ;
+    ietf:appliesToRole ietf:Client ;
+    ietf:topic "ropc" ;
+    ietf:clauseText "The resource owner password credentials grant type is suitable in cases where the resource owner has a trust relationship with the client. The authorization server should take special care when enabling this grant type." .
+
+ietf:sec_9700_2_4 a ietf:Section ;
+    ietf:sectionNumber "2.4" ;
+    ietf:definesClause ietf:clause_9700_2_4_ropc .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_2_4 .
+ietf:clause_9700_2_4_ropc a ietf:NormativeClause ;
+    ietf:hasLevel ietf:MUST_NOT ;
+    ietf:appliesToRole ietf:Client ;
+    ietf:topic "ropc" ;
+    ietf:clauseText "The resource owner password credentials grant [RFC6749] MUST NOT be used. This grant type insecurely exposes the credentials of the resource owner to the client."
+    ; ietf:supersedesClause ietf:clause_6749_4_3_ropc .
+
+ietf:sec_6749_4_1 a ietf:Section ;
+    ietf:sectionNumber "4.1" ;
+    ietf:definesClause ietf:clause_6749_4_1_authcode .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_4_1 .
+ietf:clause_6749_4_1_authcode a ietf:NormativeClause ;
+    ietf:hasLevel ietf:MUST ;
+    ietf:appliesToRole ietf:PublicClient ;
+    ietf:topic "pkce" ;
+    ietf:clauseText "The authorization code grant type is used to obtain both access tokens and refresh tokens and is optimized for confidential clients." .
+
+ietf:sec_7636_4_2 a ietf:Section ;
+    ietf:sectionNumber "4.2" ;
+    ietf:definesClause ietf:clause_7636_4_2_pkce_s256 .
+ietf:rfc_7636 ietf:hasSection ietf:sec_7636_4_2 .
+ietf:clause_7636_4_2_pkce_s256 a ietf:NormativeClause ;
+    ietf:hasLevel ietf:MUST ;
+    ietf:appliesToRole ietf:PublicClient ;
+    ietf:topic "pkce" ;
+    ietf:clauseText "If the client is capable of using S256, it MUST use S256, as S256 is Mandatory To Implement (MTI) on servers." .
+
+ietf:sec_9700_2_1_1 a ietf:Section ;
+    ietf:sectionNumber "2.1.1" ;
+    ietf:definesClause ietf:clause_9700_2_1_1_pkce .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_2_1_1 .
+ietf:clause_9700_2_1_1_pkce a ietf:NormativeClause ;
+    ietf:hasLevel ietf:MUST ;
+    ietf:appliesToRole ietf:PublicClient ;
+    ietf:topic "pkce" ;
+    ietf:clauseText "Public clients MUST use PKCE [RFC7636] to this end, as motivated in Section 4.5.3.1. For confidential clients, the use of PKCE [RFC7636] is RECOMMENDED."
+    ; ietf:supersedesClause ietf:clause_6749_4_1_authcode .
+
+ietf:sec_9700_2_1_1 a ietf:Section ;
+    ietf:sectionNumber "2.1.1" ;
+    ietf:definesClause ietf:clause_9700_2_1_1_pkce_conf .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_2_1_1 .
+ietf:clause_9700_2_1_1_pkce_conf a ietf:NormativeClause ;
+    ietf:hasLevel ietf:RECOMMENDED ;
+    ietf:appliesToRole ietf:ConfidentialClient ;
+    ietf:topic "pkce_confidential" ;
+    ietf:clauseText "For confidential clients, the use of PKCE [RFC7636] is RECOMMENDED, as it provides strong protection against misuse and injection of authorization codes as described in Section 4.5.3.1." .
+
+ietf:sec_6749_3_1_2_3 a ietf:Section ;
+    ietf:sectionNumber "3.1.2.3" ;
+    ietf:definesClause ietf:clause_6749_3_1_2_redirect .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_3_1_2_3 .
+ietf:clause_6749_3_1_2_redirect a ietf:NormativeClause ;
+    ietf:hasLevel ietf:MUST ;
+    ietf:appliesToRole ietf:AuthorizationServer ;
+    ietf:topic "redirect_uri" ;
+    ietf:clauseText "If multiple redirection URIs have been registered, the client MUST include the redirection URI in the authorization request." .
+
+ietf:sec_9700_4_1_3 a ietf:Section ;
+    ietf:sectionNumber "4.1.3" ;
+    ietf:definesClause ietf:clause_9700_4_1_3_redirect .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_1_3 .
+ietf:clause_9700_4_1_3_redirect a ietf:NormativeClause ;
+    ietf:hasLevel ietf:MUST ;
+    ietf:appliesToRole ietf:AuthorizationServer ;
+    ietf:topic "redirect_uri" ;
+    ietf:clauseText "This means the authorization server MUST ensure that the two URIs are equal; see Section 6.2.1 of [RFC3986], Simple String Comparison."
+    ; ietf:supersedesClause ietf:clause_6749_3_1_2_redirect .
+
+ietf:sec_6750_2_3 a ietf:Section ;
+    ietf:sectionNumber "2.3" ;
+    ietf:definesClause ietf:clause_6750_2_3_query .
+ietf:rfc_6750 ietf:hasSection ietf:sec_6750_2_3 .
+ietf:clause_6750_2_3_query a ietf:NormativeClause ;
+    ietf:hasLevel ietf:SHOULD_NOT ;
+    ietf:appliesToRole ietf:Client ;
+    ietf:topic "bearer_query_param" ;
+    ietf:clauseText "Because of the security weaknesses associated with the URI method, including the high likelihood that the URL containing the access token will be logged, it SHOULD NOT be used unless it is impossible to transport the access token in the Authorization request header field or the HTTP request entity-body." .
+
+ietf:sec_9700_4_3_2 a ietf:Section ;
+    ietf:sectionNumber "4.3.2" ;
+    ietf:definesClause ietf:clause_9700_4_3_2_query .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_3_2 .
+ietf:clause_9700_4_3_2_query a ietf:NormativeClause ;
+    ietf:hasLevel ietf:MUST_NOT ;
+    ietf:appliesToRole ietf:Client ;
+    ietf:topic "bearer_query_param" ;
+    ietf:clauseText "Clients MUST NOT pass access tokens in a URI query parameter in the way described in Section 2.3 of [RFC6750]."
+    ; ietf:supersedesClause ietf:clause_6750_2_3_query .
+
+ietf:sec_6749_9 a ietf:Section ;
+    ietf:sectionNumber "9" ;
+    ietf:definesClause ietf:clause_6749_9_native .
+ietf:rfc_6749 ietf:hasSection ietf:sec_6749_9 .
+ietf:clause_6749_9_native a ietf:NormativeClause ;
+    ietf:hasLevel ietf:MAY ;
+    ietf:appliesToRole ietf:NativeApp ;
+    ietf:topic "native_embedded_webview" ;
+    ietf:clauseText "Native applications may interact with the authorization endpoint using either an external user-agent or an embedded user-agent." .
+
+ietf:sec_8252_8_12 a ietf:Section ;
+    ietf:sectionNumber "8.12" ;
+    ietf:definesClause ietf:clause_8252_8_12_native .
+ietf:rfc_8252 ietf:hasSection ietf:sec_8252_8_12 .
+ietf:clause_8252_8_12_native a ietf:NormativeClause ;
+    ietf:hasLevel ietf:MUST_NOT ;
+    ietf:appliesToRole ietf:NativeApp ;
+    ietf:topic "native_embedded_webview" ;
+    ietf:clauseText "This best current practice requires that native apps MUST NOT use embedded user-agents to perform authorization requests and allows that authorization endpoints MAY take steps to detect and block authorization requests in embedded user-agents."
+    ; ietf:supersedesClause ietf:clause_6749_9_native .
+
+ietf:sec_8252_7_3 a ietf:Section ;
+    ietf:sectionNumber "7.3" ;
+    ietf:definesClause ietf:clause_8252_7_3_loopback .
+ietf:rfc_8252 ietf:hasSection ietf:sec_8252_7_3 .
+ietf:clause_8252_7_3_loopback a ietf:NormativeClause ;
+    ietf:hasLevel ietf:MUST ;
+    ietf:appliesToRole ietf:NativeApp ;
+    ietf:topic "loopback_native" ;
+    ietf:clauseText "The authorization server MUST allow any port to be specified at the time of the request for loopback IP redirect URIs, to accommodate clients that obtain an available ephemeral port from the operating system at the time of the request." .
+
+ietf:sec_9700_4_12 a ietf:Section ;
+    ietf:sectionNumber "4.12" ;
+    ietf:definesClause ietf:clause_9700_4_12_redirect307 .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_12 .
+ietf:clause_9700_4_12_redirect307 a ietf:NormativeClause ;
+    ietf:hasLevel ietf:MUST_NOT ;
+    ietf:appliesToRole ietf:AuthorizationServer ;
+    ietf:topic "redirect_307" ;
+    ietf:clauseText "An authorization server MUST NOT use HTTP status code 307 to redirect requests after form POST credential submission." .
+
+ietf:sec_9700_4_14_2 a ietf:Section ;
+    ietf:sectionNumber "4.14.2" ;
+    ietf:definesClause ietf:clause_9700_4_14_2_refresh .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_14_2 .
+ietf:clause_9700_4_14_2_refresh a ietf:NormativeClause ;
+    ietf:hasLevel ietf:MUST ;
+    ietf:appliesToRole ietf:AuthorizationServer ;
+    ietf:topic "refresh_token" ;
+    ietf:clauseText "Authorization servers MUST determine, based on a risk assessment, whether to issue refresh tokens to a certain client."
+    ; ietf:supersedesClause ietf:clause_6819_5_2_2_3_refresh .
+
+ietf:sec_6819_5_2_2_3 a ietf:Section ;
+    ietf:sectionNumber "5.2.2.3" ;
+    ietf:definesClause ietf:clause_6819_5_2_2_3_refresh .
+ietf:rfc_6819 ietf:hasSection ietf:sec_6819_5_2_2_3 .
+ietf:clause_6819_5_2_2_3_refresh a ietf:NormativeClause ;
+    ietf:hasLevel ietf:MAY ;
+    ietf:appliesToRole ietf:AuthorizationServer ;
+    ietf:topic "refresh_token" ;
+    ietf:clauseText "The authorization server may issue a new refresh token with every access token refresh to detect replay." .
+
+ietf:sec_9700_4_8_2 a ietf:Section ;
+    ietf:sectionNumber "4.8.2" ;
+    ietf:definesClause ietf:clause_9700_4_8_2_pkce_downgrade .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_8_2 .
+ietf:clause_9700_4_8_2_pkce_downgrade a ietf:NormativeClause ;
+    ietf:hasLevel ietf:MUST ;
+    ietf:appliesToRole ietf:AuthorizationServer ;
+    ietf:topic "pkce_downgrade" ;
+    ietf:clauseText "Therefore, authorization servers MUST mitigate this attack. A token request containing a code_verifier parameter is accepted only if a code_challenge parameter was present in the authorization request." .
+
+ietf:sec_7009_2_1 a ietf:Section ;
+    ietf:sectionNumber "2.1" ;
+    ietf:definesClause ietf:clause_7009_2_1_revoke .
+ietf:rfc_7009 ietf:hasSection ietf:sec_7009_2_1 .
+ietf:clause_7009_2_1_revoke a ietf:NormativeClause ;
+    ietf:hasLevel ietf:REQUIRED ;
+    ietf:appliesToRole ietf:Client ;
+    ietf:topic "token_revocation" ;
+    ietf:clauseText "The client constructs the revocation request including the token parameter which is REQUIRED and optional token_type_hint." .
+
+ietf:sec_7519_4_1_3 a ietf:Section ;
+    ietf:sectionNumber "4.1.3" ;
+    ietf:definesClause ietf:clause_7519_4_1_3_aud .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_4_1_3 .
+ietf:clause_7519_4_1_3_aud a ietf:NormativeClause ;
+    ietf:hasLevel ietf:MUST ;
+    ietf:appliesToRole ietf:ResourceServer ;
+    ietf:topic "jwt_aud" ;
+    ietf:clauseText "Each principal intended to process the JWT MUST identify itself with a value in the audience claim. If not present or mismatched, then the JWT MUST be rejected." .
+
+ietf:sec_7519_4_1_4 a ietf:Section ;
+    ietf:sectionNumber "4.1.4" ;
+    ietf:definesClause ietf:clause_7519_4_1_4_exp .
+ietf:rfc_7519 ietf:hasSection ietf:sec_7519_4_1_4 .
+ietf:clause_7519_4_1_4_exp a ietf:NormativeClause ;
+    ietf:hasLevel ietf:MUST_NOT ;
+    ietf:appliesToRole ietf:ResourceServer ;
+    ietf:topic "jwt_exp" ;
+    ietf:clauseText "The exp (expiration time) claim identifies the expiration time on or after which the JWT MUST NOT be accepted for processing." .
+
+ietf:sec_8414_3 a ietf:Section ;
+    ietf:sectionNumber "3" ;
+    ietf:definesClause ietf:clause_8414_3_metadata .
+ietf:rfc_8414 ietf:hasSection ietf:sec_8414_3 .
+ietf:clause_8414_3_metadata a ietf:NormativeClause ;
+    ietf:hasLevel ietf:MUST ;
+    ietf:appliesToRole ietf:AuthorizationServer ;
+    ietf:topic "as_metadata" ;
+    ietf:clauseText "Authorization servers supporting metadata MUST make a JSON document available at /.well-known/oauth-authorization-server using the https scheme." .
+
+ietf:sec_8628_3_5 a ietf:Section ;
+    ietf:sectionNumber "3.5" ;
+    ietf:definesClause ietf:clause_8628_3_5_device .
+ietf:rfc_8628 ietf:hasSection ietf:sec_8628_3_5 .
+ietf:clause_8628_3_5_device a ietf:NormativeClause ;
+    ietf:hasLevel ietf:MUST ;
+    ietf:appliesToRole ietf:Client ;
+    ietf:topic "device_flow" ;
+    ietf:clauseText "On receiving the slow_down error code in the device authorization grant, the client MUST increase its polling interval by 5 seconds." .
+
+ietf:sec_8707_2 a ietf:Section ;
+    ietf:sectionNumber "2" ;
+    ietf:definesClause ietf:clause_8707_2_resource .
+ietf:rfc_8707 ietf:hasSection ietf:sec_8707_2 .
+ietf:clause_8707_2_resource a ietf:NormativeClause ;
+    ietf:hasLevel ietf:MUST_NOT ;
+    ietf:appliesToRole ietf:Client ;
+    ietf:topic "resource_indicators" ;
+    ietf:clauseText "The resource parameter value MUST be an absolute URI, and the URI MUST NOT include a fragment component." .
+
+ietf:sec_9101_4 a ietf:Section ;
+    ietf:sectionNumber "4" ;
+    ietf:definesClause ietf:clause_9101_4_jar .
+ietf:rfc_9101 ietf:hasSection ietf:sec_9101_4 .
+ietf:clause_9101_4_jar a ietf:NormativeClause ;
+    ietf:hasLevel ietf:MUST ;
+    ietf:appliesToRole ietf:Client ;
+    ietf:topic "jar" ;
+    ietf:clauseText "A Request Object MUST contain all the parameters used to process the OAuth 2.0 authorization request represented as JWT Claims." .
+
+ietf:sec_6750_2_1 a ietf:Section ;
+    ietf:sectionNumber "2.1" ;
+    ietf:definesClause ietf:clause_6750_2_1_header .
+ietf:rfc_6750 ietf:hasSection ietf:sec_6750_2_1 .
+ietf:clause_6750_2_1_header a ietf:NormativeClause ;
+    ietf:hasLevel ietf:MUST ;
+    ietf:appliesToRole ietf:Client ;
+    ietf:topic "bearer_header" ;
+    ietf:clauseText "When sending the access token in the Authorization request header field, the client uses the Bearer authentication scheme." .
+
+ietf:sec_9700_4_7_1 a ietf:Section ;
+    ietf:sectionNumber "4.7.1" ;
+    ietf:definesClause ietf:clause_9700_4_7_1_csrf .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_7_1 .
+ietf:clause_9700_4_7_1_csrf a ietf:NormativeClause ;
+    ietf:hasLevel ietf:MUST ;
+    ietf:appliesToRole ietf:Client ;
+    ietf:topic "csrf" ;
+    ietf:clauseText "Clients MUST protect against CSRF using the state parameter, PKCE, or the OpenID Connect nonce value bound to the user agent session." .
+
+ietf:sec_9700_4_2_4 a ietf:Section ;
+    ietf:sectionNumber "4.2.4" ;
+    ietf:definesClause ietf:clause_9700_4_2_4_referer .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_4_2_4 .
+ietf:clause_9700_4_2_4_referer a ietf:NormativeClause ;
+    ietf:hasLevel ietf:SHOULD_NOT ;
+    ietf:appliesToRole ietf:AuthorizationServer ;
+    ietf:topic "referer_leakage" ;
+    ietf:clauseText "The page rendered as a result of the OAuth authorization response and the authorization endpoint SHOULD NOT include third-party resources or links to external sites." .
+
+ietf:sec_9700_2_5 a ietf:Section ;
+    ietf:sectionNumber "2.5" ;
+    ietf:definesClause ietf:clause_9700_2_5_client_auth .
+ietf:rfc_9700 ietf:hasSection ietf:sec_9700_2_5 .
+ietf:clause_9700_2_5_client_auth a ietf:NormativeClause ;
+    ietf:hasLevel ietf:RECOMMENDED ;
+    ietf:appliesToRole ietf:AuthorizationServer ;
+    ietf:topic "client_auth" ;
+    ietf:clauseText "It is RECOMMENDED to use asymmetric cryptography for client authentication, such as mutual TLS for OAuth 2.0 [RFC8705] or private_key_jwt." .
+
+ietf:sec_7636_4_6 a ietf:Section ;
+    ietf:sectionNumber "4.6" ;
+    ietf:definesClause ietf:clause_7636_4_6_verify .
+ietf:rfc_7636 ietf:hasSection ietf:sec_7636_4_6 .
+ietf:clause_7636_4_6_verify a ietf:NormativeClause ;
+    ietf:hasLevel ietf:MUST ;
+    ietf:appliesToRole ietf:AuthorizationServer ;
+    ietf:topic "pkce_verify" ;
+    ietf:clauseText "Upon receipt of the request at the token endpoint, the server MUST verify code_verifier against the previously associated code_challenge before returning tokens." .

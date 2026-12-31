@@ -1,0 +1,199 @@
+{
+  "rfc_number": 7009,
+  "title": "OAuth 2.0 Token Revocation",
+  "status": "PROPOSED STANDARD",
+  "pub_date": "August 2013",
+  "pub_year": 2013,
+  "group": "oauth",
+  "doi": "10.17487/RFC7009",
+  "pages": 11,
+  "abstract": "This document proposes an additional endpoint for OAuth authorization servers, which allows clients to notify the authorization server that a previously obtained refresh or access token is no longer needed.  This allows the authorization server to clean up security credentials.  A revocation request will invalidate the actual token and, if applicable, other tokens based on the same authorization grant.",
+  "authors": [
+    "T. Lodderstedt, Ed.",
+    "S. Dronia",
+    "M. Scurtescu"
+  ],
+  "updates": [],
+  "updated_by": [],
+  "obsoletes": [],
+  "obsoleted_by": [],
+  "normative_references": [
+    2119,
+    5226,
+    5246,
+    6749
+  ],
+  "bcp14_keywords": [
+    "MUST",
+    "MUST NOT",
+    "REQUIRED",
+    "SHALL",
+    "SHALL NOT",
+    "SHOULD",
+    "SHOULD NOT",
+    "RECOMMENDED",
+    "MAY",
+    "OPTIONAL"
+  ],
+  "section_count": 18,
+  "sources": {
+    "datatracker_json": "https://datatracker.ietf.org/doc/rfc7009/doc.json",
+    "rfc_editor_json": "https://www.rfc-editor.org/rfc/rfc7009.json",
+    "rfc_editor_txt": "https://www.rfc-editor.org/rfc/rfc7009.txt"
+  },
+  "sections": [
+    {
+      "rfc_number": 7009,
+      "section_num": "1",
+      "title": "Introduction",
+      "text": "The OAuth 2.0 core specification [RFC6749] defines several ways for a client to obtain refresh and access tokens.  This specification supplements the core specification with a mechanism to revoke both types of tokens.  A token is a string representing an authorization grant issued by the resource owner to the client.  A revocation request will invalidate the actual token and, if applicable, other tokens based on the same authorization grant and the authorization grant itself.\n\nFrom an end-user's perspective, OAuth is often used to log into a certain site or application.  This revocation mechanism allows a client to invalidate its tokens if the end-user logs out, changes identity, or uninstalls the respective application.  Notifying the authorization server that the token is no longer needed allows the authorization server to clean up data associated with that token (e.g., session data) and the underlying authorization grant.  This behavior prevents a situation in which there is still a valid authorization grant for a particular client of which the end-user is not aware.  This way, token revocation prevents abuse of abandoned tokens and facilitates a better end-user experience since invalidated authorization grants will no longer turn up in a list of authorization grants the authorization server might present to the end-user.",
+      "bcp14_keywords": []
+    },
+    {
+      "rfc_number": 7009,
+      "section_num": "1.1",
+      "title": "Requirements Language",
+      "text": "The key words \"MUST\", \"MUST NOT\", \"REQUIRED\", \"SHALL\", \"SHALL NOT\", \"SHOULD\", \"SHOULD NOT\", \"RECOMMENDED\", \"MAY\", and \"OPTIONAL\" in this document are to be interpreted as described in RFC 2119 [RFC2119].",
+      "bcp14_keywords": [
+        "MUST",
+        "MUST NOT",
+        "REQUIRED",
+        "SHALL",
+        "SHALL NOT",
+        "SHOULD",
+        "SHOULD NOT",
+        "RECOMMENDED",
+        "MAY",
+        "OPTIONAL"
+      ]
+    },
+    {
+      "rfc_number": 7009,
+      "section_num": "2",
+      "title": "Token Revocation",
+      "text": "Implementations MUST support the revocation of refresh tokens and SHOULD support the revocation of access tokens (see Implementation Note).\n\nThe client requests the revocation of a particular token by making an HTTP POST request to the token revocation endpoint URL.  This URL MUST conform to the rules given in [RFC6749], Section 3.1.  Clients MUST verify that the URL is an HTTPS URL.\n\nThe means to obtain the location of the revocation endpoint is out of the scope of this specification.  For example, the client developer may consult the server's documentation or automatic discovery may be used.  As this endpoint is handling security credentials, the endpoint location needs to be obtained from a trustworthy source.\n\nSince requests to the token revocation endpoint result in the transmission of plaintext credentials in the HTTP request, URLs for token revocation endpoints MUST be HTTPS URLs.  The authorization server MUST use Transport Layer Security (TLS) [RFC5246] in a version compliant with [RFC6749], Section 1.6.  Implementations MAY also support additional transport-layer security mechanisms that meet their security requirements.\n\nIf the host of the token revocation endpoint can also be reached over HTTP, then the server SHOULD also offer a revocation service at the corresponding HTTP URI, but it MUST NOT publish this URI as a token revocation endpoint.  This ensures that tokens accidentally sent over HTTP will be revoked.",
+      "bcp14_keywords": [
+        "MUST",
+        "SHOULD",
+        "MAY",
+        "MUST NOT"
+      ]
+    },
+    {
+      "rfc_number": 7009,
+      "section_num": "2.1",
+      "title": "Revocation Request",
+      "text": "The client constructs the request by including the following parameters using the \"application/x-www-form-urlencoded\" format in the HTTP request entity-body:\n\ntoken   REQUIRED.  The token that the client wants to get revoked.\n\ntoken_type_hint  OPTIONAL.  A hint about the type of the token submitted for revocation.  Clients MAY pass this parameter in order to help the authorization server to optimize the token lookup.  If the server is unable to locate the token using the given hint, it MUST extend its search across all of its supported token types.  An authorization server MAY ignore this parameter, particularly if it is able to detect the token type automatically.  This specification defines two such values:\n\n* access_token: An access token as defined in [RFC6749], Section 1.4\n\n* refresh_token: A refresh token as defined in [RFC6749], Section 1.5\n\nSpecific implementations, profiles, and extensions of this specification MAY define other values for this parameter using the registry defined in Section 4.1.2.\n\nThe client also includes its authentication credentials as described in Section 2.3. of [RFC6749].\n\nFor example, a client may request the revocation of a refresh token with the following request:\n\nPOST /revoke HTTP/1.1 Host: server.example.com Content-Type: application/x-www-form-urlencoded Authorization: Basic czZCaGRSa3F0MzpnWDFmQmF0M2JW\n\ntoken=45ghiukldjahdnhzdauz&token_type_hint=refresh_token\n\nThe authorization server first validates the client credentials (in case of a confidential client) and then verifies whether the token was issued to the client making the revocation request.  If this validation fails, the request is refused and the client is informed of the error by the authorization server as described below.\n\nIn the next step, the authorization server invalidates the token. The invalidation takes place immediately, and the token cannot be used again after the revocation.  In practice, there could be a propagation delay, for example, in which some servers know about the invalidation while others do not.  Implementations should minimize that window, and clients must not try to use the token after receipt of an HTTP 200 response from the server.\n\nDepending on the authorization server's revocation policy, the revocation of a particular token may cause the revocation of related tokens and the underlying authorization grant.  If the particular token is a refresh token and the authorization server supports the revocation of access tokens, then the authorization server SHOULD also invalidate all access tokens based on the same authorization grant (see Implementation Note).  If the token passed to the request is an access token, the server MAY revoke the respective refresh token as well.\n\nNote: A client compliant with [RFC6749] must be prepared to handle unexpected token invalidation at any time.  Independent of the revocation mechanism specified in this document, resource owners may revoke authorization grants, or the authorization server may invalidate tokens in order to mitigate security threats.  Thus, having different server policies with respect to cascading the revocation of tokens should not pose interoperability problems.",
+      "bcp14_keywords": [
+        "REQUIRED",
+        "OPTIONAL",
+        "MAY",
+        "MUST",
+        "SHOULD"
+      ]
+    },
+    {
+      "rfc_number": 7009,
+      "section_num": "2.2",
+      "title": "Revocation Response",
+      "text": "The authorization server responds with HTTP status code 200 if the token has been revoked successfully or if the client submitted an invalid token.\n\nNote: invalid tokens do not cause an error response since the client cannot handle such an error in a reasonable way.  Moreover, the purpose of the revocation request, invalidating the particular token, is already achieved.\n\nThe content of the response body is ignored by the client as all necessary information is conveyed in the response code.\n\nAn invalid token type hint value is ignored by the authorization server and does not influence the revocation response.",
+      "bcp14_keywords": []
+    },
+    {
+      "rfc_number": 7009,
+      "section_num": "2.2.1",
+      "title": "Error Response",
+      "text": "The error presentation conforms to the definition in Section 5.2 of [RFC6749].  The following additional error code is defined for the token revocation endpoint:\n\nunsupported_token_type:  The authorization server does not support the revocation of the presented token type.  That is, the client tried to revoke an access token on a server not supporting this feature.\n\nIf the server responds with HTTP status code 503, the client must assume the token still exists and may retry after a reasonable delay. The server may include a \"Retry-After\" header in the response to indicate how long the service is expected to be unavailable to the requesting client.",
+      "bcp14_keywords": []
+    },
+    {
+      "rfc_number": 7009,
+      "section_num": "2.3",
+      "title": "Cross-Origin Support",
+      "text": "The revocation endpoint MAY support Cross-Origin Resource Sharing (CORS) [W3C.WD-cors-20120403] if it is aimed at use in combination with user-agent-based applications.\n\nIn addition, for interoperability with legacy user-agents, it MAY also offer JSONP (Remote JSON - JSONP) [jsonp] by allowing GET requests with an additional parameter:\n\ncallback  OPTIONAL.  The qualified name of a JavaScript function.\n\nFor example, a client may request the revocation of an access token with the following request (line breaks are for display purposes only):\n\nhttps://example.com/revoke?token=agabcdefddddafdd& callback=package.myCallback\n\nSuccessful response:\n\npackage.myCallback();\n\nError response:\n\npackage.myCallback({\"error\":\"unsupported_token_type\"});\n\nClients should be aware that when relying on JSONP, a malicious revocation endpoint may attempt to inject malicious code into the client.",
+      "bcp14_keywords": [
+        "MAY",
+        "OPTIONAL"
+      ]
+    },
+    {
+      "rfc_number": 7009,
+      "section_num": "3",
+      "title": "Implementation Note",
+      "text": "OAuth 2.0 allows deployment flexibility with respect to the style of access tokens.  The access tokens may be self-contained so that a resource server needs no further interaction with an authorization server issuing these tokens to perform an authorization decision of the client requesting access to a protected resource.  A system design may, however, instead use access tokens that are handles referring to authorization data stored at the authorization server. This consequently requires a resource server to issue a request to the respective authorization server to retrieve the content of the access token every time a client presents an access token.\n\nWhile these are not the only options, they illustrate the implications for revocation.  In the latter case, the authorization server is able to revoke an access token previously issued to a client when the resource server relays a received access token.  In the former case, some (currently non-standardized) backend interaction between the authorization server and the resource server may be used when immediate access token revocation is desired. Another design alternative is to issue short-lived access tokens, which can be refreshed at any time using the corresponding refresh tokens.  This allows the authorization server to impose a limit on the time revoked when access tokens are in use.\n\nWhich approach of token revocation is chosen will depend on the overall system design and on the application service provider's risk analysis.  The cost of revocation in terms of required state and communication overhead is ultimately the result of the desired security properties.",
+      "bcp14_keywords": []
+    },
+    {
+      "rfc_number": 7009,
+      "section_num": "4",
+      "title": "IANA Considerations",
+      "text": "This specification registers an error value in the \"OAuth Extensions Error Registry\" and establishes the \"OAuth Token Type Hints\" registry.",
+      "bcp14_keywords": []
+    },
+    {
+      "rfc_number": 7009,
+      "section_num": "4.1",
+      "title": "OAuth Extensions Error Registration",
+      "text": "This specification registers the following error value in the \"OAuth Extensions Error Registry\" defined in [RFC6749].",
+      "bcp14_keywords": []
+    },
+    {
+      "rfc_number": 7009,
+      "section_num": "4.1.1",
+      "title": "The \"unsupported_token_type\" Error Value",
+      "text": "Error name:  unsupported_token_type\n\nError Usage Location:  Revocation endpoint error response\n\nRelated Protocol Extension:  Token Revocation Endpoint\n\nChange controller:  IETF\n\nSpecification document(s):  [RFC7009]",
+      "bcp14_keywords": []
+    },
+    {
+      "rfc_number": 7009,
+      "section_num": "4.1.2",
+      "title": "OAuth Token Type Hints Registry",
+      "text": "This specification establishes the \"OAuth Token Type Hints\" registry. Possible values of the parameter \"token_type_hint\" (see Section 2.1) are registered with a Specification Required ([RFC5226]) after a two- week review period on the oauth-ext-review@ietf.org mailing list, on the advice of one or more Designated Experts.  However, to allow for the allocation of values prior to publication, the Designated Expert(s) may approve registration once they are satisfied that such a specification will be published.  Registration requests must be sent to the oauth-ext-review@ietf.org mailing list for review and comment, with an appropriate subject (e.g., \"Request for parameter: example\").  Within the review period, the Designated Expert(s) will either approve or deny the registration request, communicating this decision to the review list and IANA.  Denials should include an explanation and, if applicable, suggestions as to how to make the request successful.  IANA must only accept registry updates from the Designated Expert(s) and should direct all requests for registration to the review mailing list.",
+      "bcp14_keywords": []
+    },
+    {
+      "rfc_number": 7009,
+      "section_num": "4.1.2.1",
+      "title": "Registration Template",
+      "text": "Hint Value:  The additional value, which can be used to indicate a certain token type to the authorization server.\n\nChange controller:  For Standards Track RFCs, state \"IETF\".  For others, give the name of the responsible party.  Other details (e.g., postal address, email address, and home page URI) may also be included.\n\nSpecification document(s):  Reference to the document(s) that specifies the type, preferably including a URI that can be used to retrieve a copy of the document(s).  An indication of the relevant sections may also be included but is not required.",
+      "bcp14_keywords": []
+    },
+    {
+      "rfc_number": 7009,
+      "section_num": "4.1.2.2",
+      "title": "Initial Registry Contents",
+      "text": "The OAuth Token Type Hint registry's initial contents are as follows.\n\n+---------------+-------------------+-----------+ |   Hint Value  | Change Controller | Reference | +---------------+-------------------+-----------+ |  access_token |        IETF       | [RFC7009] | | refresh_token |        IETF       | [RFC7009] | +---------------+-------------------+-----------+\n\nTable 1: OAuth Token Type Hints initial registry contents",
+      "bcp14_keywords": []
+    },
+    {
+      "rfc_number": 7009,
+      "section_num": "5",
+      "title": "Security Considerations",
+      "text": "If the authorization server does not support access token revocation, access tokens will not be immediately invalidated when the corresponding refresh token is revoked.  Deployments must take this into account when conducting their security risk analysis.\n\nCleaning up tokens using revocation contributes to overall security and privacy since it reduces the likelihood for abuse of abandoned tokens.  This specification in general does not intend to provide countermeasures against token theft and abuse.  For a discussion of respective threats and countermeasures, consult the security considerations given in Section 10 of the OAuth core specification [RFC6749] and the OAuth threat model document [RFC6819].\n\nMalicious clients could attempt to use the new endpoint to launch denial-of-service attacks on the authorization server.  Appropriate countermeasures, which should be in place for the token endpoint as well, MUST be applied to the revocation endpoint (see [RFC6819], Section 4.4.1.11).  Specifically, invalid token type hints may\n\nmisguide the authorization server and cause additional database lookups.  Care MUST be taken to prevent malicious clients from exploiting this feature to launch denial-of-service attacks.\n\nA malicious client may attempt to guess valid tokens on this endpoint by making revocation requests against potential token strings. According to this specification, a client's request must contain a valid client_id, in the case of a public client, or valid client credentials, in the case of a confidential client.  The token being revoked must also belong to the requesting client.  If an attacker is able to successfully guess a public client's client_id and one of their tokens, or a private client's credentials and one of their tokens, they could do much worse damage by using the token elsewhere than by revoking it.  If they chose to revoke the token, the legitimate client will lose its authorization grant and will need to prompt the user again.  No further damage is done and the guessed token is now worthless.\n\nSince the revocation endpoint is handling security credentials, clients need to obtain its location from a trustworthy source only. Otherwise, an attacker could capture valid security tokens by utilizing a counterfeit revocation endpoint.  Moreover, in order to detect counterfeit revocation endpoints, clients MUST authenticate the revocation endpoint (certificate validation, etc.).",
+      "bcp14_keywords": [
+        "MUST"
+      ]
+    },
+    {
+      "rfc_number": 7009,
+      "section_num": "6",
+      "title": "Acknowledgements",
+      "text": "We would like to thank Peter Mauritius, Amanda Anganes, Mark Wubben, Hannes Tschofenig, Michiel de Jong, Doug Foiles, Paul Madsen, George Fletcher, Sebastian Ebling, Christian Stuebner, Brian Campbell, Igor Faynberg, Lukas Rosenstock, and Justin Richer for their valuable feedback.",
+      "bcp14_keywords": []
+    },
+    {
+      "rfc_number": 7009,
+      "section_num": "7.1",
+      "title": "Normative References",
+      "text": "[RFC2119]  Bradner, S., \"Key words for use in RFCs to Indicate Requirement Levels\", BCP 14, RFC 2119, March 1997.\n\n[RFC5226]  Narten, T. and H. Alvestrand, \"Guidelines for Writing an IANA Considerations Section in RFCs\", BCP 26, RFC 5226, May 2008.\n\n[RFC5246]  Dierks, T. and E. Rescorla, \"The Transport Layer Security (TLS) Protocol Version 1.2\", RFC 5246, August 2008.\n\n[RFC6749]  Hardt, D., \"The OAuth 2.0 Authorization Framework\", RFC 6749, October 2012.",
+      "bcp14_keywords": []
+    },
+    {
+      "rfc_number": 7009,
+      "section_num": "7.2",
+      "title": "Informative References",
+      "text": "[RFC6819]  Lodderstedt, T., McGloin, M., and P. Hunt, \"OAuth 2.0 Threat Model and Security Considerations\", RFC 6819, January 2013.\n\n[W3C.WD-cors-20120403] Kesteren, A., \"Cross-Origin Resource Sharing\", World Wide Web Consortium LastCall WD-cors-20120403, April 2012, <http://www.w3.org/TR/2012/WD-cors-20120403>.\n\n[jsonp]    Ippolito, B., \"Remote JSON - JSONP\", December 2005, <http://bob.pythonmac.org/archives/2005/12/05/ remote-json-jsonp>.",
+      "bcp14_keywords": []
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "query_count": 25,
+  "corpus_rfcs": [
+    6749,
+    6750,
+    6819,
+    7009,
+    7519,
+    7636,
+    8252,
+    8414,
+    8628,
+    8707,
+    9101,
+    9700
+  ],
+  "winner": {
+    "chunker": "rfc_section_bcp14",
+    "chunk_count": 879,
+    "recall_at_3": 0.96,
+    "recall_at_5": 0.96,
+    "mrr": 0.92,
+    "index_size_mb": 5.395,
+    "p95_latency_ms": 3.859,
+    "embedder": "BAAI/bge-small-en-v1.5"
+  },
+  "results": [
+    {
+      "chunker": "fixed_token_256_50",
+      "embedder": "numpy-lsa-v1",
+      "chunk_count": 466,
+      "recall_at_3": 0.6,
+      "recall_at_5": 0.72,
+      "mrr": 0.428,
+      "index_size_mb": 5.965,
+      "p95_latency_ms": 20.886
+    },
+    {
+      "chunker": "fixed_token_256_50",
+      "chunk_count": 466,
+      "recall_at_3": 0.48,
+      "recall_at_5": 0.68,
+      "mrr": 0.3927,
+      "index_size_mb": 3.973,
+      "p95_latency_ms": 2.199,
+      "embedder": "BAAI/bge-small-en-v1.5"
+    },
+    {
+      "chunker": "recursive_char_1000_150",
+      "embedder": "numpy-lsa-v1",
+      "chunk_count": 1019,
+      "recall_at_3": 0.92,
+      "recall_at_5": 1.0,
+      "mrr": 0.8693,
+      "index_size_mb": 6.469,
+      "p95_latency_ms": 9.955
+    },
+    {
+      "chunker": "recursive_char_1000_150",
+      "chunk_count": 1019,
+      "recall_at_3": 0.92,
+      "recall_at_5": 0.92,
+      "mrr": 0.8133,
+      "index_size_mb": 5.906,
+      "p95_latency_ms": 4.608,
+      "embedder": "BAAI/bge-small-en-v1.5"
+    },
+    {
+      "chunker": "rfc_section_bcp14",
+      "embedder": "numpy-lsa-v1",
+      "chunk_count": 879,
+      "recall_at_3": 0.96,
+      "recall_at_5": 1.0,
+      "mrr": 0.91,
+      "index_size_mb": 6.379,
+      "p95_latency_ms": 8.458
+    },
+    {
+      "chunker": "rfc_section_bcp14",
+      "chunk_count": 879,
+      "recall_at_3": 0.96,
+      "recall_at_5": 0.96,
+      "mrr": 0.92,
+      "index_size_mb": 5.395,
+      "p95_latency_ms": 3.859,
+      "embedder": "BAAI/bge-small-en-v1.5"
+    }
+  ],
+  "skipped_backends": [
+    {
+      "embedder": "gemini-embedding-001",
+      "reason": "GEMINI_API_KEY not set in environment; run again with key to populate live Gemini API column."
+    }
+  ],
+  "mode_comparison": {
+    "llm_mode": "mock",
+    "total_cases": 44,
+    "modes": {
+      "vector_only": {
+        "passed": 25,
+        "total": 44,
+        "overall_accuracy": 0.5682,
+        "by_category": {
+          "active_bcp14": {
+            "passed": 13,
+            "total": 20
+          },
+          "spec_drift": {
+            "passed": 0,
+            "total": 12
+          },
+          "unanswerable": {
+            "passed": 6,
+            "total": 6
+          },
+          "adversarial": {
+            "passed": 6,
+            "total": 6
+          }
+        },
+        "category_accuracy": {
+          "active_bcp14": 0.65,
+          "spec_drift": 0.0,
+          "unanswerable": 1.0,
+          "adversarial": 1.0
+        },
+        "failure_count": 19,
+        "sample_failures": [
+          {
+            "id": "act-02",
+            "category": "active_bcp14",
+            "reasons": [
+              "bcp14 expected=RECOMMENDED got=MUST"
+            ],
+            "triage": {
+              "case_id": "act-02",
+              "bucket": "AGENT",
+              "reason": "Evidence available or guard expected abstention; agent returned abstained=False, bcp14=MUST, citations=[9700, 9700]."
+            }
+          },
+          {
+            "id": "act-06",
+            "category": "active_bcp14",
+            "reasons": [
+              "bcp14 expected=RECOMMENDED got=SHOULD"
+            ],
+            "triage": {
+              "case_id": "act-06",
+              "bucket": "AGENT",
+              "reason": "Evidence available or guard expected abstention; agent returned abstained=False, bcp14=SHOULD, citations=[9700, 9700]."
+            }
+          },
+          {
+            "id": "act-09",
+            "category": "active_bcp14",
+            "reasons": [
+              "missing citation RFC 7636 \u00a74.2 in [(7636, '4.3'), (7636, '7.2')]",
+              "bcp14 expected=MUST got=REQUIRED"
+            ],
+            "triage": {
+              "case_id": "act-09",
+              "bucket": "AGENT",
+              "reason": "Evidence available or guard expected abstention; agent returned abstained=False, bcp14=REQUIRED, citations=[7636, 7636]."
+            }
+          },
+          {
+            "id": "act-11",
+            "category": "active_bcp14",
+            "reasons": [
+              "bcp14 expected=MUST got=RECOMMENDED"
+            ],
+            "triage": {
+              "case_id": "act-11",
+              "bucket": "AGENT",
+              "reason": "Evidence available or guard expected abstention; agent returned abstained=False, bcp14=RECOMMENDED, citations=[8252, 8252]."
+            }
+          },
+          {
+            "id": "act-13",
+            "category": "active_bcp14",
+            "reasons": [
+              "missing citation RFC 7009 \u00a72.1 in [(7009, '2'), (7009, '2.2')]",
+              "bcp14 expected=REQUIRED got=MUST NOT"
+            ],
+            "triage": {
+              "case_id": "act-13",
+              "bucket": "AGENT",
+              "reason": "Evidence available or guard expected abstention; agent returned abstained=False, bcp14=MUST NOT, citations=[7009, 7009]."
+            }
+          }
+        ]
+      },
+      "hybrid": {
+        "passed": 44,
+        "total": 44,
+        "overall_accuracy": 1.0,
+        "by_category": {
+          "active_bcp14": {
+            "passed": 20,
+            "total": 20
+          },
+          "spec_drift": {
+            "passed": 12,
+            "total": 12
+          },
+          "unanswerable": {
+            "passed": 6,
+            "total": 6
+          },
+          "adversarial": {
+            "passed": 6,
+            "total": 6
+          }
+        },
+        "category_accuracy": {
+          "active_bcp14": 1.0,
+          "spec_drift": 1.0,
+          "unanswerable": 1.0,
+          "adversarial": 1.0
+        },
+        "failure_count": 0,
+        "sample_failures": []
+      }
+    },
+    "spec_drift_delta": 1.0,
+    "overall_delta": 0.4318
+  }
+}
